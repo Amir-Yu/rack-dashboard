@@ -23,13 +23,7 @@ data source that says it will.
 
 ## Contents
 
-[Why a Pi](#why-a-standalone-pi) · [Features](#features) · [Screenshots](#screenshots) · [Hardware](#hardware) · [Quick start](#quick-start) · [Admin login](#admin-login) · [Using it](#admin-sections) · [Security](#security) · [Project layout](#project-layout) · [Known issues](#known-issues--status) · [Support](#support-the-project) · [License](#license)
-
-## Why a standalone Pi?
-
-- **A real watchdog.** It runs entirely on the Pi: no cloud, no account, no server to host it, and it works offline. Graphs and 7 days of history live on the device, so when your NAS or Docker host goes down the dashboard stays up and shows it as offline. It also watches itself (temperature, memory, under-voltage, display, kiosk state at `/api/health`), restarts its services on failure, and shuts down cleanly from the admin UI to protect the SD card.
-- **Use the Pi's GPIO.** Temperature-driven PWM fan control and a generic GPIO read/write API for sensors, relays and LEDs, in the same process so nothing fights over the pins (GPIO 18 is reserved for the fan). *Supported, but not yet tested on real hardware: the fan is off by default.*
-- **Runs on old, low-power Pis.** Sized for a 2014 Pi 2 with 1 GB RAM and a 32-bit OS: about 240 MB RAM and ~4% CPU for the whole system, a lightweight WebKit (Cog/WPE) drawing straight to the display with no desktop, prebuilt piwheels packages (nothing compiled), graphs averaged to one point per pixel and one small SD write per minute. Profiles for Pi 1, Zero, 3, 4 and 5 are included (estimates, untested).
+[Features](#features) · [Why a Pi](#why-a-standalone-pi) · [Screenshots](#screenshots) · [Hardware](#hardware) · [Quick start](#quick-start) · [Admin login](#admin-login) · [Using it](#admin-sections) · [Security](#security) · [Project layout](#project-layout) · [Known issues](#known-issues--status) · [Support](#support-the-project) · [License](#license)
 
 ## Features
 
@@ -39,10 +33,16 @@ data source that says it will.
 - **Data sources as add-ons.** Weather (Open-Meteo), RSS/Atom news, TomTom traffic, Glances, Home Assistant, UniFi, Uptime Kuma (with its own monitor-wall screen), any JSON URL, and a webhook for scripts to push to. Each add-on says what it contacts, and a measured CPU budget keeps them from starving the Pi.
 - **Monitors other machines.** A tiny [agent](agent/) pushes load and Docker stats from your servers/NAS.
 - **Touch gestures.** Tap, long-press, swipes, two-finger tap and hot zones, all configurable.
-- **Imports Rainmeter skins** (the look only - their code never runs).
+- **Use ready-made external widgets.** Import [Rainmeter](https://www.rainmeter.net/) skins (`.rmskin` / `.zip`, single widgets or whole themes) and they are drawn on a screen with *your* live data points. Only the look is reused, the skin's code never runs. Windows Vista/7 desktop gadgets are planned next (not built yet). See [Imported skins](#imported-skins-rainmeter).
 - **Built for a 1 GB Pi 2.** Lightweight WPE WebKit (Cog) renders straight to the display: no desktop environment, about 240 MB RAM in use for the whole system.
 - **Login-protected admin**, first-run setup code shown on the panel itself, scrypt-hashed password, no default credentials. See [Security](#security).
 - **Brightness, power and service controls** (restart, shut down) from the admin UI.
+
+## Why a standalone Pi?
+
+- **A real watchdog.** It runs entirely on the Pi: no cloud, no account, no server to host it, and it works offline. Graphs and 7 days of history live on the device, so when your NAS or Docker host goes down the dashboard stays up and shows it as offline. It also watches itself (temperature, memory, under-voltage, display, kiosk state at `/api/health`), restarts its services on failure, and shuts down cleanly from the admin UI to protect the SD card.
+- **Use the Pi's GPIO.** Temperature-driven PWM fan control and a generic GPIO read/write API for sensors, relays and LEDs, in the same process so nothing fights over the pins (GPIO 18 is reserved for the fan). *Supported, but not yet tested on real hardware: the fan is off by default.*
+- **Runs on old, low-power Pis.** Sized for a 2014 Pi 2 with 1 GB RAM and a 32-bit OS: about 240 MB RAM and ~4% CPU for the whole system, a lightweight WebKit (Cog/WPE) drawing straight to the display with no desktop, prebuilt piwheels packages (nothing compiled), graphs averaged to one point per pixel and one small SD write per minute. Profiles for Pi 1, Zero, 3, 4 and 5 are included (estimates, untested).
 
 ## Screenshots
 
