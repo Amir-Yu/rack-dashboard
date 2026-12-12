@@ -1,0 +1,22 @@
+{
+  "id": "uptime_kuma",
+  "name": "Uptime Kuma (monitor status)",
+  "version": "1.0.0",
+  "api": 1,
+  "kind": "poll",
+  "category": "network",
+  "description": "Up / down / pending state, response time and uptime of every monitor in an Uptime Kuma instance. Pairs with the bundled 'Uptime Kuma' screen.",
+  "external": "only your Uptime Kuma address (normally a machine on your own network)",
+  "requires": "Uptime Kuma 1.x or 2.x. Either an API key (Settings > API Keys) or a public status page",
+  "min_interval_s": 10,
+  "default_interval_s": 30,
+  "cost_hint": { "cpu_ms_per_run": 60 },
+  "help": "Two ways in. 'Metrics' (recommended) needs an API key: in Uptime Kuma open Settings > API Keys > Add, paste the key here; it shows every monitor, response times and certificate days. 'Status page' needs no key but only shows the monitors you put on a public status page: enter its slug (the last part of its address, e.g. 'default'). Data points: monitors, up, down, pending, maintenance, all_up, m.<monitor>.status (1 up, 0 down, 2 pending, 3 maintenance), m.<monitor>.ping (ms), m.<monitor>.cert_days (metrics mode) or m.<monitor>.uptime (24 h %, status-page mode). The monitor's name is the point's label.",
+  "config_schema": [
+    { "key": "url", "label": "Uptime Kuma address", "type": "url", "required": true, "placeholder": "http://192.168.1.20:3001" },
+    { "key": "mode", "label": "Read from", "type": "select", "options": ["metrics", "status_page"], "default": "metrics" },
+    { "key": "api_key", "label": "API key (metrics mode)", "type": "text", "secret": true },
+    { "key": "slug", "label": "Status page slug (status-page mode)", "type": "text", "placeholder": "default" },
+    { "key": "verify_tls", "label": "Check the HTTPS certificate (untick for a self-signed one on your own network)", "type": "bool", "default": true }
+  ]
+}

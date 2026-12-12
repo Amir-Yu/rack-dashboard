@@ -36,7 +36,7 @@ data source that says it will.
 - **Widget-grid screens + a browser editor.** Numbers with sparklines, graphs (7 days of history), gauges, clocks, device lists, text, images / GIFs / short videos, web pages. Drag, resize, style, add rules and formulas. Nothing reaches the panel until you press Save.
 - **Custom-HTML screens.** A screen can be its own web page with a small [Screen API](docs/SCREEN-API.md) for touch, panel control and live data (examples: world clock, a day/night Earth, a CSS-only neon scene).
 - **Any panel shape.** Auto-detects size from the screen's EDID, rotates 0/90/180/270, has wide and tall presets. Known screens and boards live in editable [hardware profiles](#screens-and-boards-hardware-profiles).
-- **Data sources as add-ons.** Weather (Open-Meteo), RSS/Atom news, TomTom traffic, Glances, Home Assistant, UniFi, any JSON URL, and a webhook for scripts to push to. Each add-on says what it contacts, and a measured CPU budget keeps them from starving the Pi.
+- **Data sources as add-ons.** Weather (Open-Meteo), RSS/Atom news, TomTom traffic, Glances, Home Assistant, UniFi, Uptime Kuma (with its own monitor-wall screen), any JSON URL, and a webhook for scripts to push to. Each add-on says what it contacts, and a measured CPU budget keeps them from starving the Pi.
 - **Monitors other machines.** A tiny [agent](agent/) pushes load and Docker stats from your servers/NAS.
 - **Touch gestures.** Tap, long-press, swipes, two-finger tap and hot zones, all configurable.
 - **Imports Rainmeter skins** (the look only - their code never runs).
@@ -230,6 +230,7 @@ Ready-made presets (the help text on each form lists its data points):
 | **Traffic** | TomTom Routing (internet) | free TomTom API key | travel minutes now vs no traffic, delay, distance, arrival, clear/slow/heavy |
 | **Glances** | Glances `-w` on another machine (LAN) | Glances 3/4 | CPU, memory, swap, load, disks, network, sensors, containers |
 | **Home Assistant** | your HA (LAN) | long-lived access token | chosen entities' states (ids or `sensor.*` patterns) |
+| **Uptime Kuma** | your Uptime Kuma (LAN) | API key (metrics) or a public status-page slug | up/down/pending per monitor, response time, 24 h uptime, certificate days; feeds the bundled **Uptime Kuma** screen |
 | **UniFi Network** | your UniFi console (LAN) | Network 9+ API key | clients wired/wireless/guest, devices online/offline, per-device CPU/mem/uplink |
 
 Keys and tokens are stored masked (`********` in the UI) in a `chmod 600`
@@ -314,7 +315,7 @@ Full model, hardening checklist and how to report a vulnerability: **[SECURITY.m
 ```
 api/              FastAPI server: SQLite, GPIO/fan, all endpoints, data-source engine
   routers/        screens, stats, devices, gpio, metrics, settings, sources, skins, system ...
-  addons/         data-source add-ons (weather, news, traffic, glances, home_assistant, unifi, http_json, webhook)
+  addons/         data-source add-ons (weather, news, traffic, glances, home_assistant, unifi, uptime_kuma, http_json, webhook)
 player/           the kiosk page: rotates screens, applies backgrounds, handles touch
 runtime/          renders widget-layout screens (layout.json -> widgets); presets/ + vendored uPlot
 admin/            the browser UI (Screens, Data, Widgets, System)
@@ -334,7 +335,7 @@ Honest list of what is and isn't proven:
 - **Touch** is verified on a Wisecoco panel (tap, long-press, swipes, two fingers); the gesture engine is also tested with simulated touch in a desktop browser.
 - **The renderer crashes occasionally** (WPE web process segfault, systemd restarts it within seconds). Cause not found yet.
 - **Swapping the screen while the Pi is running** leaves the kiosk blank until a reboot.
-- **Never run on real hardware:** a physical fan (fan control is off by default), UniFi / Home Assistant / TomTom add-ons were written against API docs and need real-world reports.
+- **Never run on real hardware:** a physical fan (fan control is off by default), UniFi / Home Assistant / TomTom / Uptime Kuma add-ons were written against API docs (Uptime Kuma: tested only against a mock server) and need real-world reports.
 - No read-only root filesystem / SD-card hardening yet; no HTTPS yet; no active ping loop for devices without the agent.
 - Pi 1 / 3 / 4 / 5 profiles are estimates.
 

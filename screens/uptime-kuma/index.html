@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime Kuma</title>
+<!-- Needs a data source made from the "Uptime Kuma" add-on (Data page).
+     Reads its m.<monitor>.status / .ping points; no setup in this file. -->
+<link rel="stylesheet" href="style.css">
+<script src="/runtime/screen-api.js"></script>
+</head>
+<body>
+  <header>
+    <div id="badge" class="badge">–</div>
+    <div id="summary">Waiting for data…</div>
+    <div id="clock"></div>
+  </header>
+  <main id="list"></main>
+  <div id="empty" hidden>
+    No Uptime Kuma data yet.<br>
+    <small>Data → Add data source → Uptime Kuma, then enable this screen.</small>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

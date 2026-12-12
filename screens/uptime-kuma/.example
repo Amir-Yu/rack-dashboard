@@ -1,0 +1,1 @@
+Shipped example: registered switched off (see api/db.py sync_screens_from_disk). Needs an Uptime Kuma data source (Data > Add data source > Uptime Kuma).

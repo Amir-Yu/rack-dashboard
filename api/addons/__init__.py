@@ -15,7 +15,7 @@ label=), ctx.http(url, method=, headers=, body=, verify_tls=, auth=),
 ctx.http_get_json(...), ctx.http_get_text(...), ctx.log.
 
 Bundled presets: http_json, webhook (generic); weather, news, traffic
-(internet services); glances, home_assistant, unifi (devices on your LAN).
+(internet services); glances, home_assistant, unifi, uptime_kuma (devices on your LAN).
 
 Add-ons written for a different `api` version are refused at load time
 with a clear log line instead of failing later. See
