@@ -1,0 +1,21 @@
+{
+  "id": "home_assistant",
+  "name": "Home Assistant",
+  "version": "1.0.0",
+  "api": 1,
+  "kind": "poll",
+  "category": "network",
+  "description": "States of chosen Home Assistant entities - sensors, switches, climate, anything with a state - as data points.",
+  "external": "only your Home Assistant address (normally on your own network), with the access token you enter",
+  "requires": "a Home Assistant long-lived access token (your HA profile > Security > Long-lived access tokens)",
+  "min_interval_s": 10,
+  "default_interval_s": 30,
+  "cost_hint": { "cpu_ms_per_run": 80 },
+  "help": "Entities: entity ids, comma-separated; * is a wildcard (sensor.*_temperature, binary_sensor.door_*). Each becomes a data point named after the entity, e.g. <id>.sensor.living_room_temperature, with HA's unit and friendly name. Numbers stay numbers; other states (on, off, home, heat...) are text. Up to 100 entities. Up to 10 exact ids are fetched one by one; wildcards read all states at once (a very big HA may exceed the 1 MB response limit - then list ids instead).",
+  "config_schema": [
+    { "key": "url", "label": "Home Assistant address", "type": "url", "required": true, "placeholder": "http://homeassistant.local:8123" },
+    { "key": "token", "label": "Long-lived access token", "type": "text", "secret": true, "required": true },
+    { "key": "entities", "label": "Entities (comma-separated, * wildcard)", "type": "text", "required": true, "placeholder": "sensor.outdoor_temperature, switch.*" },
+    { "key": "verify_tls", "label": "Check the HTTPS certificate (untick for a self-signed one on your own network)", "type": "bool", "default": true }
+  ]
+}

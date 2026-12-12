@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <!-- Sample picture for the Widgets gallery (media card). Made for this project; GPL-3.0-or-later like the rest. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3a5c"/>
+      <stop offset="1" stop-color="#f4a261"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#sky)"/>
+  <circle cx="360" cy="120" r="42" fill="#ffd166"/>
+  <path d="M0 230 L90 150 L170 215 L260 120 L360 220 L420 180 L480 215 L480 300 L0 300 Z" fill="#12202c"/>
+  <path d="M0 260 L120 205 L230 255 L330 200 L480 250 L480 300 L0 300 Z" fill="#0b141c"/>
+  <text x="24" y="44" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#e8eaed">Sample picture</text>
+</svg>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screens – Rack Dashboard</title>
+<link rel="stylesheet" href="../admin.css">
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <nav class="subtabs" id="subtabs">
+    <a href="#screens" data-tab="screens">Manage</a>
+    <a href="#editor" data-tab="editor">Edit</a>
+  </nav>
+
+  <!-- ============================================================ Edit -->
+  <div class="page" data-panel="editor" hidden>
+    <section id="editor" class="editor-shell">
+      <p class="empty">No screen yet – create one under “Manage”.</p>
+    </section>
+  </div>
+
+  <!-- ============================================================ Screens -->
+  <main class="cards" data-panel="screens" hidden>
+    <section class="card">
+      <h2>Default time per screen</h2>
+      <form id="settings-form" class="form-grid">
+        <label>Seconds each screen stays up, unless it has its own “Show for”
+          <span class="row"><input id="rotate-seconds" type="number" min="3" max="3600" required> s</span>
+        </label>
+        <div class="actions"><span id="settings-status" class="status"></span><button type="submit" class="primary">Save</button></div>
+      </form>
+    </section>
+    <section class="card">
+      <h2>New screen</h2>
+      <form id="create-form" class="form-grid">
+        <label>Name <input id="create-name" required></label>
+        <label>Start from <select id="create-preset"></select></label>
+        <div class="actions"><button type="submit" class="primary">Create and edit</button></div>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Import a screen</h2>
+      <p class="hint">A .zip exported from a Rack Dashboard (a screen folder: layout.json or index.html, plus its media
+        and skins).</p>
+      <form id="import-form" class="form-grid">
+        <label>Name <input id="import-name" required></label>
+        <label>File <input id="import-file" type="file" accept=".zip" required></label>
+        <div class="actions"><button type="submit" class="primary">Import</button></div>
+      </form>
+      <p id="new-status" class="status"></p>
+    </section>
+    <section class="card wide">
+      <h2>Screens <small class="muted">– shown on the panel in this order</small></h2>
+      <p class="hint">Tick to include a screen in the rotation, arrows to reorder, ⤓ to download it as a zip
+        (with any imported skins it uses). Click a name to edit it.</p>
+      <ul id="screen-list" class="screen-table"></ul>
+      <p id="side-status" class="status"></p>
+    </section>
+  </main>
+
+  <datalist id="metric-list"></datalist>
+  <datalist id="tz-list">
+    <option value="UTC"><option value="Europe/London"><option value="Europe/Berlin">
+    <option value="Asia/Jerusalem"><option value="Asia/Tokyo"><option value="Asia/Singapore">
+    <option value="America/New_York"><option value="America/Chicago"><option value="America/Los_Angeles">
+    <option value="Australia/Sydney">
+  </datalist>
+
+  <script src="../common.js"></script>
+  <script src="../widget-types.js"></script>
+  <script src="screens.js"></script>
+</body>
+</html>

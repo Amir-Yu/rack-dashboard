@@ -1,0 +1,22 @@
+{
+  "id": "unifi",
+  "name": "UniFi Network",
+  "version": "1.0.0",
+  "api": 1,
+  "kind": "poll",
+  "category": "network",
+  "description": "Clients (wired / wireless / guests) and devices (online / offline, CPU, memory, uplink speed) from a UniFi console, via Ubiquiti's official read-only Network API.",
+  "external": "only your UniFi console or Network server (normally on your own network), with the API key you enter",
+  "requires": "UniFi Network 9.0 or newer and an API key (UniFi Network > Settings > Control Plane > Integrations > Create API key)",
+  "min_interval_s": 15,
+  "default_interval_s": 60,
+  "cost_hint": { "cpu_ms_per_run": 150 },
+  "help": "Address: the console, e.g. https://192.168.1.1 (UDM, UCG, Cloud Key) or a self-hosted Network server https://host:8443. Consoles use a self-signed certificate - leave 'check the certificate' unticked unless you installed a real one. Data points: clients, clients_wired, clients_wireless, clients_guest, devices, devices_online, devices_offline, device.<name>.state/.cpu/.mem/.uptime/.rx/.tx (bits/s, uplink), site.",
+  "config_schema": [
+    { "key": "url", "label": "Console / Network server address", "type": "url", "required": true, "placeholder": "https://192.168.1.1" },
+    { "key": "api_key", "label": "API key", "type": "text", "secret": true, "required": true },
+    { "key": "site", "label": "Site name (empty = the first / Default site)", "type": "text" },
+    { "key": "device_stats", "label": "Per-device CPU / memory / uplink (one extra request per device, max 10)", "type": "bool", "default": true },
+    { "key": "verify_tls", "label": "Check the HTTPS certificate", "type": "bool", "default": false }
+  ]
+}

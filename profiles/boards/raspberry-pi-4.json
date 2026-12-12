@@ -1,0 +1,14 @@
+{
+  "id": "raspberry-pi-4",
+  "kind": "board",
+  "name": "Raspberry Pi 4 / 400 / CM4",
+  "description": "4× Cortex-A72 at 1.5-1.8 GHz, 1-8 GB RAM.",
+  "verified": null,
+  "unverified_note": "Not tested with this project yet - the budget cap is an estimate.",
+  "match": { "model": "Raspberry Pi 4|Raspberry Pi 400|Compute Module 4" },
+  "cpu": { "cores": 4, "arch": "aarch64" },
+  "budget_cap_pct": 100,
+  "usb": { "total_current_ma": 1200 },
+  "video": { "h264_hw_decode": true },
+  "notes": []
+}

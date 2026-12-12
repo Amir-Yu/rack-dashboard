@@ -1,0 +1,9 @@
+{
+  "orientation": "portrait",
+  "title": "Blank (tall)",
+  "description": "An empty 4x12 grid for tall panels.",
+  "layout": {
+    "grid": {"cols": 4, "rows": 12, "gap": 8},
+    "widgets": []
+  }
+}

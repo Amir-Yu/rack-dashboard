@@ -1,0 +1,34 @@
+{
+  "id": "wisecoco-7.84-1280x400",
+  "kind": "display",
+  "name": "Wisecoco 7.84\" rack bar, 1280×400 touch",
+  "description": "7.84-inch IPS bar, HDMI + USB touch. Reports itself over EDID as \"Wisecoco\" (manufacturer RTK), 1280x400 at 60 Hz, landscape.",
+  "verified": "2026-09-30 on a Raspberry Pi 2 (Raspberry Pi OS 13 Trixie, Cog 0.18.4)",
+  "match": { "edid_name": "Wisecoco", "native": [1280, 400] },
+  "display": {
+    "native": [1280, 400],
+    "refresh_hz": 60,
+    "default_rotation": 0,
+    "boot_video": "HDMI-A-1:1280x400@60D",
+    "boot_video_note": "Only written if the panel stops reporting its EDID - with EDID it runs at 1280x400 on its own."
+  },
+  "lcd_label": { "text": "LX784LL24411868A", "note": "Printed on the LCD module of one unit (read 2026-10-28 after its front glass broke). Not found online; likely the maker's internal code (784 = 7.84\") plus a batch/serial. Not checked on other units." },
+  "brightness": { "hardware": false, "note": "Doesn't answer DDC/CI brightness commands (tested with ddcutil; 0x37 silent even with slow/forced retries, 2026-10-06). Its only control is a front button stepping 10 backlight levels - no on-screen menu, and the USB side is a plain HID touchscreen with no vendor channel. Software dimming only; the backlight stays at the button's level." },
+  "touch": {
+    "present": true,
+    "controller": "U2HTS USB to HID Touchscreen (QinHeng 1a86:8572, generic open-source firmware - shared with other panels)",
+    "events": ["tap", "long_press", "swipe_left", "swipe_right", "swipe_up", "swipe_down", "two_finger_tap"],
+    "max_contacts": 5,
+    "range": [4096, 4096],
+    "calibration": "correct out of the box: all four corners and both edges measured"
+  },
+  "power": {
+    "external_recommended": true,
+    "note": "Its single USB lead carries power + touch. Plugged straight into a Pi 2 it tripped USB over-current every time; power it from its own USB charger with a \"Y\" cable (data plug into the Pi)."
+  },
+  "notes": [
+    "Give the screen its own power: a USB \"Y\" cable with the data plug in the Pi and the power plug in a USB charger. Powered only by the Pi 2 it trips USB over-current.",
+    "No hardware brightness (DDC/CI) - dimming is done in software, the backlight stays on.",
+    "Touch works out of the box: tap, long press, swipes, two-finger tap."
+  ]
+}

@@ -1,0 +1,24 @@
+[Unit]
+Description=Rack Dashboard API server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/rack-dashboard/api
+# AGENT_SHARED_TOKEN lives in a root-only file made by scripts/install.sh
+# (unit files are world-readable; this one is not).
+EnvironmentFile=-/etc/rack-dashboard.env
+# --timeout-graceful-shutdown: the SSE streams (/metrics/live, /stats/local/stream)
+# never close on their own, so without a cap every restart waited ~60 s for them.
+# Clients reconnect automatically.
+ExecStart=/home/pi/rack-dashboard/api/.venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --timeout-graceful-shutdown 3
+Restart=on-failure
+RestartSec=2
+# Backstop for the graceful-shutdown cap above: never let a stop hang for
+# systemd's default 90 s (the admin UI's restart button waits on this).
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

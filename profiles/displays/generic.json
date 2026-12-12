@@ -1,0 +1,13 @@
+{
+  "id": "generic",
+  "kind": "display",
+  "name": "Generic display",
+  "description": "Fallback for any screen without its own profile: nothing is assumed, everything comes from what the hub detects (the panel's EDID, the current video mode, the touch controller's reported capabilities).",
+  "verified": null,
+  "match": null,
+  "display": { "native": null, "refresh_hz": null, "default_rotation": 0, "boot_video": null },
+  "brightness": { "hardware": null },
+  "touch": { "present": null, "events": null, "max_contacts": null },
+  "power": { "external_recommended": null },
+  "notes": []
+}

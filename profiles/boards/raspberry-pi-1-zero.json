@@ -1,0 +1,14 @@
+{
+  "id": "raspberry-pi-1-zero",
+  "kind": "board",
+  "name": "Raspberry Pi 1 / Zero / Zero W (single core)",
+  "description": "1× ARM11 at 700 MHz-1 GHz, 256-512 MB RAM. Considered and rejected as the reference hub: one core has to share drawing, the API and data sources.",
+  "verified": null,
+  "unverified_note": "Not tested with this project - the budget cap is a conservative estimate for a single core.",
+  "match": { "model": "^Raspberry Pi (Model [AB]|Zero(?! 2))" },
+  "cpu": { "cores": 1, "arch": "armv6l" },
+  "budget_cap_pct": 10,
+  "usb": { "total_current_ma": 600 },
+  "video": { "h264_hw_decode": true },
+  "notes": ["Single core: keep data sources few and slow."]
+}

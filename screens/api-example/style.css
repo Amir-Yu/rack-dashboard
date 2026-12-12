@@ -1,0 +1,31 @@
+:root { --u: min(1vh, 0.3vw); --a: #4cc9f0; --b: #f72585; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; color: #e8ecff;
+  font: calc(var(--u) * 3.6) "DejaVu Sans", system-ui, sans-serif;
+  background: radial-gradient(circle at 20% 0%, #1b2450, #070a18 70%); }
+.grid { height: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 3); padding: calc(var(--u) * 3); }
+.card { min-width: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2); padding: calc(var(--u) * 3);
+  border-radius: calc(var(--u) * 3); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
+h2 { margin: 0; font-size: calc(var(--u) * 4.4); color: var(--a); }
+.small { font-size: calc(var(--u) * 3); color: #9aa6d6; margin: 0; }
+.buttons { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 2); }
+button { font: inherit; color: #fff; border: 0; border-radius: calc(var(--u) * 2); padding: calc(var(--u) * 3) 0;
+  background: linear-gradient(135deg, #3a47d5, #7c4dff); transition: transform 0.15s; }
+button:active { transform: scale(0.93); }
+#pad { flex: 1; min-height: 0; width: 100%; border-radius: calc(var(--u) * 2); background: rgba(0, 0, 0, 0.35); touch-action: none; }
+.slider { position: relative; height: calc(var(--u) * 8); border-radius: 99px;
+  background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta, red); }
+.knob { position: absolute; top: 50%; left: 50%; width: calc(var(--u) * 9); height: calc(var(--u) * 9);
+  border-radius: 50%; background: #fff; border: 3px solid #0008; transform: translate(-50%, -50%); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 2); }
+.tile { display: flex; flex-direction: column; padding: calc(var(--u) * 2); border-radius: calc(var(--u) * 2); background: rgba(255, 255, 255, 0.05); }
+.tile span { font-size: calc(var(--u) * 3); color: #9aa6d6; }
+.tile b { font-size: calc(var(--u) * 6); font-variant-numeric: tabular-nums; }
+#spark { flex: 1; min-height: 0; width: 100%; }
+#log { flex: 1; min-height: 0; overflow: hidden; margin: 0; padding-left: 1.2em; font-size: calc(var(--u) * 3.2); }
+#log li { animation: in 0.4s ease-out; }
+@keyframes in { from { opacity: 0; transform: translateX(-20%); } }
+@media (orientation: portrait) {
+  :root { --u: min(0.5vh, 1vw); }
+  .grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); }
+}

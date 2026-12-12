@@ -1,0 +1,21 @@
+{
+  "id": "weather",
+  "name": "Weather (Open-Meteo)",
+  "version": "1.0.0",
+  "api": 1,
+  "kind": "poll",
+  "category": "internet",
+  "description": "Current weather, today and tomorrow for a place - temperature, feels-like, humidity, wind, rain, conditions, sunrise/sunset. No account needed.",
+  "external": "api.open-meteo.com (and geocoding-api.open-meteo.com once, to find the place): the place's coordinates or name are sent. Weather data by Open-Meteo.com, CC BY 4.0.",
+  "requires": null,
+  "min_interval_s": 300,
+  "default_interval_s": 900,
+  "cost_hint": { "cpu_ms_per_run": 40 },
+  "help": "Give a place name (e.g. Tel Aviv, London, Springfield US) or latitude + longitude. Data points: temp, feels_like, humidity, wind, wind_dir, rain, condition, today_max, today_min, today_rain_pct, tomorrow_max, tomorrow_min, tomorrow_condition, sunrise, sunset, is_day.",
+  "config_schema": [
+    { "key": "place", "label": "Place (name)", "type": "text" },
+    { "key": "latitude", "label": "…or latitude", "type": "number", "min": -90, "max": 90 },
+    { "key": "longitude", "label": "…and longitude", "type": "number", "min": -180, "max": 180 },
+    { "key": "units", "label": "Units", "type": "select", "options": ["metric", "imperial"], "default": "metric" }
+  ]
+}

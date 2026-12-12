@@ -1,0 +1,21 @@
+{
+  "id": "zeromod-8.8-480x1920",
+  "kind": "display",
+  "name": "ZeroMOD 480×1920 bar (portrait panel)",
+  "description": "Tall 480x1920 HDMI bar. Reports itself over EDID as \"ZeroMOD\" (no manufacturer ID). Natively portrait: rotate 90/270 to use it as a 1920x480 wide bar.",
+  "verified": "2026-09-27 on a Raspberry Pi 2 (display only - touch was never tested on this panel)",
+  "match": { "edid_name": "ZeroMOD", "native": [480, 1920] },
+  "display": {
+    "native": [480, 1920],
+    "refresh_hz": 60,
+    "default_rotation": 0,
+    "boot_video": "HDMI-A-1:480x1920@60D",
+    "boot_video_note": "Its EDID read was intermittent under under-voltage; then the Pi fell back to 1024x768 and the panel showed garbage."
+  },
+  "brightness": { "hardware": false, "note": "Doesn't answer DDC/CI brightness commands (tested with ddcutil)." },
+  "touch": { "present": null, "events": null, "max_contacts": null },
+  "power": { "external_recommended": null },
+  "notes": [
+    "Portrait panel: set Rotate to 90° (System → Display) to use it as a wide bar, or use the tall presets."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "glances",
+  "name": "Glances (another computer's stats)",
+  "version": "1.0.0",
+  "api": 1,
+  "kind": "poll",
+  "category": "network",
+  "description": "CPU, memory, swap, load, disks, network speed, temperatures and containers of any machine running Glances in web-server mode - an alternative to installing our agent.",
+  "external": "only the Glances address you enter (normally a machine on your own network)",
+  "requires": "Glances 3.x or 4.x started with -w (web server, port 61208)",
+  "min_interval_s": 10,
+  "default_interval_s": 30,
+  "cost_hint": { "cpu_ms_per_run": 120 },
+  "help": "On the other machine: pip install 'glances[web]' and run 'glances -w' (or the nicolargo/glances Docker image). Address e.g. http://192.168.1.20:61208. Data points: cpu, mem, mem_used, mem_total, swap, load1/load5/load15, uptime, hostname, disk.<mount> (%), net.<interface>.rx/.tx (bits/s), sensor.<name>, containers_running, containers_total, container.<name>.cpu/.mem.",
+  "config_schema": [
+    { "key": "url", "label": "Glances address", "type": "url", "required": true, "placeholder": "http://192.168.1.20:61208" },
+    { "key": "username", "label": "Username (only if Glances runs with --password)", "type": "text" },
+    { "key": "password", "label": "Password", "type": "text", "secret": true },
+    { "key": "verify_tls", "label": "Check the HTTPS certificate (untick for a self-signed one on your own network)", "type": "bool", "default": true },
+    { "key": "disks", "label": "Disks", "type": "bool", "default": true },
+    { "key": "network", "label": "Network interfaces", "type": "bool", "default": true },
+    { "key": "sensors", "label": "Temperature sensors", "type": "bool", "default": true },
+    { "key": "containers", "label": "Containers", "type": "bool", "default": false }
+  ]
+}

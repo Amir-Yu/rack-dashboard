@@ -1,0 +1,19 @@
+{
+  "id": "webhook",
+  "name": "Webhook (receive data)",
+  "version": "1.0.0",
+  "api": 1,
+  "kind": "push",
+  "category": "generic",
+  "description": "Gives you a private URL + token. Any script, device or service can POST JSON values to it - e.g. a PC reporting its CPU, disks and IP.",
+  "external": false,
+  "requires": null,
+  "min_interval_s": 1,
+  "default_interval_s": 10,
+  "cost_hint": { "cpu_ms_per_run": 5 },
+  "help": "POST JSON to the URL shown after creating the source, with header Authorization: Bearer <token>. Body: {\"values\": {\"cpu\": 12.5, \"ip\": \"192.168.1.20\", \"disk\": {\"c\": 71}}, \"units\": {\"cpu\": \"%\"}} - nested objects become disk.c. A flat object without \"values\" works too.",
+  "config_schema": [
+    { "key": "min_seconds_between", "label": "Accept at most one post every N seconds", "type": "number", "min": 1, "max": 3600, "default": 5 },
+    { "key": "accept_new", "label": "Accept new value names (off = only names already seen)", "type": "bool", "default": true }
+  ]
+}

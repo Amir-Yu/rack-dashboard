@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Example</title>
+<!-- Every part of the screen API (docs/SCREEN-API.md) in one page. -->
+<link rel="stylesheet" href="style.css">
+<script src="/runtime/screen-api.js"></script>
+</head>
+<body>
+  <main class="grid">
+    <!-- 1. Panel control: buttons are the page's own taps -->
+    <section class="card">
+      <h2>Panel control</h2>
+      <div class="buttons">
+        <button id="prev">◀ prev</button>
+        <button id="next">next ▶</button>
+        <button id="pause">pause</button>
+        <button id="hold">hold 60 s</button>
+        <button id="dim">dim</button>
+        <button id="blank">screen off</button>
+      </div>
+      <p class="small" id="where">–</p>
+    </section>
+
+    <!-- 2. Touch: data-touch makes every gesture on these the page's own -->
+    <section class="card">
+      <h2>Touch – draw <span class="small">(data-touch)</span></h2>
+      <canvas id="pad" data-touch></canvas>
+      <div class="slider" id="slider" data-touch><div class="knob" id="knob"></div></div>
+    </section>
+
+    <!-- 3. Data: live values + history -->
+    <section class="card">
+      <h2>Live data</h2>
+      <div class="tiles">
+        <div class="tile"><span>CPU</span><b id="v-cpu">–</b></div>
+        <div class="tile"><span>Temp</span><b id="v-temp">–</b></div>
+        <div class="tile"><span>Memory</span><b id="v-mem">–</b></div>
+        <div class="tile"><span>Net ↓</span><b id="v-net">–</b></div>
+      </div>
+      <canvas id="spark"></canvas>
+      <p class="small" id="points">–</p>
+    </section>
+
+    <!-- 4. Events + globals -->
+    <section class="card">
+      <h2>Events</h2>
+      <ol id="log"></ol>
+      <p class="small" id="globals">–</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

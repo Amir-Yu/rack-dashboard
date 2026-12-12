@@ -1,0 +1,14 @@
+{
+  "orientation": "landscape",
+  "title": "Four sparklines",
+  "description": "Each metric gets its own tile with the current value over a 1h sparkline.",
+  "layout": {
+    "grid": {"cols": 12, "rows": 4, "gap": 8},
+    "widgets": [
+      {"type": "number", "x": 0, "y": 0, "w": 3, "h": 4, "metric": "local.cpu", "label": "CPU", "spark": "1h", "warn": 70, "crit": 90},
+      {"type": "number", "x": 3, "y": 0, "w": 3, "h": 4, "metric": "local.temp", "label": "Temp", "spark": "1h", "warn": 60, "crit": 75},
+      {"type": "number", "x": 6, "y": 0, "w": 3, "h": 4, "metric": "local.net_down", "label": "Net ↓", "spark": "1h"},
+      {"type": "number", "x": 9, "y": 0, "w": 3, "h": 4, "metric": "local.net_up", "label": "Net ↑", "spark": "1h"}
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+/*
+ * Layout-screen widgets. Fills whatever size the player (or editor)
+ * gives it - a 1280x400 bar, a rotated 1920x480, or a tall 480x1920.
+ * Kept to flat fills and no shadows/blur/animation so the Pi 2 GPU path
+ * stays cheap.
+ */
+:root {
+  /* Dark, like the editor that embeds this page: Chrome/Edge paint an
+     opaque white backdrop behind an iframe whose color-scheme doesn't
+     match its parent (the editor preview showed white, not the panel). */
+  color-scheme: dark;
+  --panel: rgba(18, 22, 28, 0.85);
+  --text: #e8eaed;
+  --muted: #8b95a3;
+  --line: rgba(255, 255, 255, 0.12);
+  --ok: #80ed99;
+  --warn: #ffd166;
+  --crit: #ff5d73;
+  --radius: 10px;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Transparent so the player's per-screen background image shows
+     through between the widget panels. */
+  background: transparent;
+  color: var(--text);
+  font-family: "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+  /* The player recognises gestures; don't let the browser turn a swipe
+     into a (cancelled) scroll. */
+  touch-action: none;
+}
+
+#root {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  display: grid;
+}
+
+.widget {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+
+.w-label {
+  font-size: 13px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.w-error {
+  color: var(--crit);
+  font-size: 13px;
+}
+
+/* Shared style (cfg.style, runtime.js applyStyle): label position. */
+.widget[data-label="hide"] > .w-label,
+.widget[data-label="hide"] .w-graph-head > .w-legend > .w-label,
+.widget[data-label="hide"] .head > .w-label { display: none; }
+.widget[data-label="bottom"] > .w-label { order: 99; margin-top: 4px; }
+.widget[data-label="bottom"] .w-spark { margin-bottom: 0; }
+
+/* --- number --------------------------------------------------------- */
+.w-value {
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  /* --wh / --ww are the widget's size in px, set from JS */
+  font-size: calc(min(var(--wh, 120px) * 0.24, var(--ww, 120px) * 0.17) * var(--value-scale, 1));
+}
+.w-number.no-spark { justify-content: center; }
+.w-number.no-spark .w-value {
+  font-size: calc(min(var(--wh, 120px) * 0.42, var(--ww, 120px) * 0.19) * var(--value-scale, 1));
+}
+.w-spark {
+  flex: 1;
+  min-height: 0;
+  margin: 4px -12px -10px;
+}
+.no-spark .w-spark { display: none; }
+[data-level="warn"] .w-value { color: var(--warn); }
+[data-level="crit"] .w-value { color: var(--crit); }
+
+/* --- graph ---------------------------------------------------------- */
+.w-graph-head {
+  display: flex;
+  flex-wrap: wrap; /* narrow graphs: range buttons drop under the legend instead of over it */
+  align-items: center;
+  gap: 6px 12px;
+  min-height: 32px;
+}
+.w-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+.w-legend .item { white-space: nowrap; color: var(--muted); }
+.w-legend .dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.w-legend .val {
+  color: var(--text);
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.w-ranges { display: flex; gap: 6px; flex: none; }
+.w-ranges button {
+  /* Touch targets - keep these >= 32px tall even on a 400px-tall bar. */
+  min-height: 32px;
+  min-width: 44px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.w-ranges button.active {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.12);
+}
+.w-plot {
+  flex: 1;
+  min-height: 0;
+  margin-top: 4px;
+}
+
+/* --- gauge ---------------------------------------------------------- */
+.w-gauge { align-items: center; }
+.w-gauge svg { flex: 1; min-height: 0; width: 100%; }
+.w-gauge .track { stroke: var(--line); }
+.w-gauge .fill { stroke: var(--ok); }
+.w-gauge[data-level="warn"] .fill { stroke: var(--warn); }
+.w-gauge[data-level="crit"] .fill { stroke: var(--crit); }
+.w-gauge text {
+  fill: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- clock ---------------------------------------------------------- */
+.w-clock { justify-content: center; }
+.w-clock .time {
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: calc(min(var(--wh, 120px) * 0.4, var(--ww, 120px) * 0.16) * var(--value-scale, 1));
+}
+.w-clock .date { color: var(--muted); font-size: 15px; }
+
+/* --- devices -------------------------------------------------------- */
+.w-devices .summary { margin-left: auto; color: var(--muted); font-size: 13px; }
+.w-devices .head { display: flex; align-items: baseline; }
+.w-devices ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  overflow: hidden;
+}
+.w-devices li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.w-devices li:last-child { border-bottom: none; }
+.w-devices .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); flex: none; }
+.w-devices .stale .dot { background: var(--crit); }
+.w-devices .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-devices .meta { color: var(--muted); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.w-devices .empty { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+/* --- media (image / gif / video) ------------------------------------ */
+.w-media { padding: 0; position: relative; }
+.w-media .w-media-el {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* object-fit (contain/cover) is set per card from JS */
+}
+.w-media .w-media-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6px 12px;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w-media .w-error { padding: 10px 12px; }
+
+/* --- imported skins (skin.js) ------------------------------------------
+   The skin brings its own look: no card background, no padding. It's laid
+   out at its own pixel size and scaled into the cell from JS. */
+.w-skin { padding: 0; background: transparent; }
+.w-skin.w-panel { background: var(--panel); }
+/* overflow hidden: like a Rainmeter window, nothing shows left of / above 0,0 */
+.skin-root { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+.skin-group { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.skin-slot { position: absolute; }
+.skin-slot > .skin-root { transform: none !important; }
+.skin-meter { position: absolute; box-sizing: border-box; overflow: visible; }
+.skin-text { display: inline-block; vertical-align: top; }
+.skin-pic { background-repeat: no-repeat; }
+.skin-image .skin-pic { width: 100%; height: 100%; }
+.skin-rotator .skin-pic { position: absolute; }
+.skin-svg, .skin-canvas { display: block; overflow: visible; }
+.w-skin .w-error { padding: 10px 12px; }
+
+/* --- text / html ---------------------------------------------------- */
+.w-text { justify-content: center; }
+.w-text-body { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.2; }
+.w-html { padding: 0; }
+.w-html iframe {
+  flex: 1;
+  /* iframes are 150 px tall by default and a flex item won't shrink
+     below that unless told to: a 1-row (90 px) HTML widget was cut off. */
+  min-height: 0;
+  border: none;
+  width: 100%;
+  background: transparent;
+  /* A user's own HTML file rarely declares a color-scheme ("normal").
+     If the iframe element's scheme differs (it inherits "dark" from this
+     page), Chrome/Edge paint an opaque white backdrop behind it - seen in
+     the Widgets gallery. Matching it keeps the frame transparent. */
+  color-scheme: normal;
+}
+
+/* uPlot axis labels on a dark panel */
+.uplot { font-family: inherit; }

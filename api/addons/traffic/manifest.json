@@ -1,0 +1,22 @@
+{
+  "id": "traffic",
+  "name": "Traffic / commute (TomTom)",
+  "version": "1.0.0",
+  "api": 1,
+  "kind": "poll",
+  "category": "internet",
+  "description": "Travel time for a route right now, with live traffic - how long the commute takes, and how much of it is jams.",
+  "external": "api.tomtom.com: the route's start and end (and the addresses once, to look them up) plus your TomTom API key.",
+  "requires": "a free TomTom API key (developer.tomtom.com - 2,500 requests/day free)",
+  "min_interval_s": 120,
+  "default_interval_s": 600,
+  "cost_hint": { "cpu_ms_per_run": 40 },
+  "help": "From/To: an address (looked up once) or 'latitude,longitude'. At the default 10 minutes this uses 144 of the 2,500 free daily requests. Data points: minutes (with traffic), normal_minutes (no traffic), delay_minutes, distance (km or mi), arrive (HH:MM if leaving now), status (clear / slow / heavy).",
+  "config_schema": [
+    { "key": "api_key", "label": "TomTom API key", "type": "text", "secret": true, "required": true },
+    { "key": "from", "label": "From (address or lat,lon)", "type": "text", "required": true },
+    { "key": "to", "label": "To (address or lat,lon)", "type": "text", "required": true },
+    { "key": "mode", "label": "Travel by", "type": "select", "options": ["car", "truck", "taxi", "bus", "van", "motorcycle", "bicycle", "pedestrian"], "default": "car" },
+    { "key": "units", "label": "Distance in", "type": "select", "options": ["km", "miles"], "default": "km" }
+  ]
+}

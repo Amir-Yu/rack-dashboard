@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth</title>
+<!--
+  Example custom-HTML screen: a globe and a world map with live day and
+  night (from the real position of the sun). Drag the globe to spin it,
+  tap a city on the map. Uses the screen API (docs/SCREEN-API.md).
+  Land: Natural Earth (public domain).
+-->
+<link rel="stylesheet" href="style.css">
+<script src="/runtime/screen-api.js"></script>
+</head>
+<body>
+  <main class="stage">
+    <section class="globe-wrap">
+      <canvas id="globe" data-touch></canvas>
+      <div class="hint" id="hint">drag to spin</div>
+    </section>
+    <section class="right">
+      <div class="map-wrap">
+        <canvas id="map" data-touch></canvas>
+      </div>
+      <div class="info">
+        <span class="utc" id="utc">--:--</span>
+        <span id="sun">☀ –</span>
+        <span id="picked">tap a city</span>
+      </div>
+    </section>
+  </main>
+  <script src="land.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

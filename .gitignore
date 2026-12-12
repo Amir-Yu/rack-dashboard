@@ -1,0 +1,25 @@
+# Per-install data: database, session secret (never commit these).
+data/
+# Imported widget skins are third-party, each under its author's license -
+# users import their own; none are shipped (docs/DESIGN-platform.md §12a).
+skins/
+# Uploaded backgrounds / media are per-install.
+backgrounds/
+# Python
+api/.venv/
+.venv/
+__pycache__/
+*.pyc
+# Secrets / local config - never commit
+.env
+*.env
+secret.key
+*.db
+*.db-wal
+*.db-shm
+# Maintainer's private working notes (contain install-specific details)
+CLAUDE.md
+.claude/
+# OS / editor
+.DS_Store
+.vscode/

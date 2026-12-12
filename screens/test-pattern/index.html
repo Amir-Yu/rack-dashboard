@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Pattern</title>
+<!--
+  Panel test: still patterns that change every 4 s - colour bars, solid
+  red/green/blue/white/black/grey (dead pixels, pressure marks, backlight
+  bleed), a fine grid (geometry, streaks), a grey ramp (banding) and a
+  1-pixel checkerboard (ghosting/flicker). Nothing animates in between, so
+  it costs the Pi almost nothing. Tap the screen's centre to hold/resume.
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; touch-action: none; }
+  .p { position: fixed; inset: 0; display: none; }
+  .p.on { display: block; }
+  .label {
+    position: fixed; right: 8px; bottom: 6px; padding: 2px 8px; border-radius: 4px;
+    font: 14px "DejaVu Sans", sans-serif; color: #fff; background: rgba(0, 0, 0, 0.6);
+  }
+  .bars { background: linear-gradient(90deg,
+    #fff 0 14.28%, #ff0 0 28.57%, #0ff 0 42.85%, #0f0 0 57.14%, #f0f 0 71.42%, #f00 0 85.71%, #00f 0); }
+  .red { background: #f00; } .green { background: #0f0; } .blue { background: #00f; }
+  .white { background: #fff; } .black { background: #000; } .grey { background: #808080; }
+  .grid {
+    background-color: #000;
+    background-image:
+      linear-gradient(#fff 1px, transparent 1px),
+      linear-gradient(90deg, #fff 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .ramp { background: linear-gradient(90deg, #000, #fff); }
+  .ramp::after {
+    content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 50%;
+    background: linear-gradient(90deg, #000 0 12.5%, #202020 0 25%, #404040 0 37.5%, #606060 0 50%,
+      #808080 0 62.5%, #a0a0a0 0 75%, #c0c0c0 0 87.5%, #fff 0);
+  }
+  .checker {
+    background-color: #000;
+    background-image: conic-gradient(#fff 25%, #000 0 50%, #fff 0 75%, #000 0);
+    background-size: 2px 2px;
+  }
+  .frame { border: 1px solid #f00; box-sizing: border-box; background: #000; }
+  .frame::before {
+    content: ""; position: fixed; inset: 0;
+    background:
+      linear-gradient(#0f0, #0f0) center / 100% 1px no-repeat,
+      linear-gradient(#0f0, #0f0) center / 1px 100% no-repeat;
+  }
+</style>
+<script src="/runtime/screen-api.js"></script>
+</head>
+<body data-touch>
+  <div class="p bars" data-name="colour bars"></div>
+  <div class="p white" data-name="white"></div>
+  <div class="p red" data-name="red"></div>
+  <div class="p green" data-name="green"></div>
+  <div class="p blue" data-name="blue"></div>
+  <div class="p black" data-name="black (backlight bleed)"></div>
+  <div class="p grey" data-name="50% grey"></div>
+  <div class="p grid" data-name="40 px grid"></div>
+  <div class="p ramp" data-name="grey ramp / steps"></div>
+  <div class="p checker" data-name="1 px checkerboard"></div>
+  <div class="p frame" data-name="edges + centre lines"></div>
+  <div class="label" id="label"></div>
+<script>
+  const pages = [...document.querySelectorAll(".p")];
+  let i = 0, held = false;
+  function show() {
+    pages.forEach((p, n) => p.classList.toggle("on", n === i));
+    const size = innerWidth + "×" + innerHeight;
+    document.getElementById("label").textContent =
+      `${i + 1}/${pages.length} ${pages[i].dataset.name} · ${size}${held ? " · held" : ""}`;
+  }
+  show();
+  setInterval(() => { if (!held) { i = (i + 1) % pages.length; show(); } }, 4000);
+  // Tap: hold this pattern / resume. (The whole page is data-touch, so the
+  // panel's own gestures don't fire here - swipe on another screen.)
+  document.body.addEventListener("click", () => {
+    held = !held;
+    if (window.RackDash) held ? RackDash.hold(600) : RackDash.resume();
+    show();
+  });
+</script>
+</body>
+</html>

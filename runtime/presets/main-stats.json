@@ -1,0 +1,16 @@
+{
+  "orientation": "landscape",
+  "title": "Main stats (mixed)",
+  "description": "Number tiles with sparklines, a wide graph with range buttons, and the device list.",
+  "layout": {
+    "grid": {"cols": 12, "rows": 4, "gap": 8},
+    "widgets": [
+      {"type": "number", "x": 0, "y": 0, "w": 2, "h": 2, "metric": "local.cpu", "label": "CPU", "spark": "15m", "warn": 70, "crit": 90},
+      {"type": "number", "x": 2, "y": 0, "w": 2, "h": 2, "metric": "local.temp", "label": "Temp", "spark": "15m", "warn": 60, "crit": 75},
+      {"type": "number", "x": 0, "y": 2, "w": 2, "h": 2, "metric": "local.net_down", "label": "Net ↓", "spark": "15m"},
+      {"type": "number", "x": 2, "y": 2, "w": 2, "h": 2, "metric": "local.mem", "label": "Memory", "spark": "15m", "warn": 80, "crit": 95},
+      {"type": "graph", "x": 4, "y": 0, "w": 5, "h": 4, "metrics": ["local.cpu", "local.temp"], "range": "1h", "ranges": ["15m", "1h", "24h", "7d"]},
+      {"type": "devices", "x": 9, "y": 0, "w": 3, "h": 4}
+    ]
+  }
+}

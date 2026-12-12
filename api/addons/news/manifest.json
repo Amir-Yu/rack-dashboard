@@ -1,0 +1,20 @@
+{
+  "id": "news",
+  "name": "News (RSS / Atom feed)",
+  "version": "1.0.0",
+  "api": 1,
+  "kind": "poll",
+  "category": "internet",
+  "description": "Latest headlines from any RSS or Atom feed - a news site, a blog, a GitHub releases feed, a status page.",
+  "external": "only the feed URL you enter",
+  "requires": null,
+  "min_interval_s": 120,
+  "default_interval_s": 900,
+  "cost_hint": { "cpu_ms_per_run": 60 },
+  "help": "Most sites publish a feed (look for RSS, or add /feed or /rss.xml). Examples: https://feeds.bbci.co.uk/news/world/rss.xml, https://github.com/<owner>/<repo>/releases.atom. Data points: headline_1..N, age_1..N (e.g. 25 min), headlines (all, joined with ' • ' for a ticker), feed, count.",
+  "config_schema": [
+    { "key": "url", "label": "Feed URL", "type": "url", "required": true },
+    { "key": "count", "label": "Headlines to keep", "type": "number", "min": 1, "max": 20, "default": 5 },
+    { "key": "max_length", "label": "Cut headlines longer than (characters, 0 = never)", "type": "number", "min": 0, "max": 500, "default": 120 }
+  ]
+}

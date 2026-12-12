@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Rack Dashboard</title>
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+  <div id="stage">
+    <iframe id="screen-frame" frameborder="0"></iframe>
+    <!-- First run only: the admin setup code, until an account exists.
+         Inside #stage so it turns with the display rotation. -->
+    <div id="setup" hidden></div>
+  </div>
+  <!-- Software brightness: black layer over everything, opacity from /api/display. -->
+  <div id="dim"></div>
+  <!-- "Screen off" (touch action screen.off): opaque black, catches the
+       waking touch so it doesn't also hit a widget. -->
+  <div id="off" hidden></div>
+  <script src="player.js"></script>
+</body>
+</html>

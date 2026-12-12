@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widgets – Rack Dashboard</title>
+<link rel="stylesheet" href="../admin.css">
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <nav class="subtabs" id="subtabs">
+    <a href="#native" data-tab="native">Native</a>
+    <a href="#html" data-tab="html">Custom HTML</a>
+    <a href="#rainmeter" data-tab="rainmeter">Rainmeter</a>
+    <a href="#vista" data-tab="vista">Windows Vista / 7</a>
+  </nav>
+
+  <!-- ============================================================ Native -->
+  <main class="cards" data-panel="native" hidden>
+    <section class="card wide">
+      <h2>Native widgets</h2>
+      <p class="hint">Built into Rack Dashboard. Every one is drawn live exactly as the panel draws it – fed with
+        <strong>made-up sample data</strong> (nothing here reads your real sources). Sizes are in grid cells of a
+        1280×400 screen.</p>
+      <nav id="widget-index" class="widget-index"></nav>
+    </section>
+    <div id="gallery" class="gallery"></div>
+  </main>
+
+  <!-- ============================================================ Custom HTML -->
+  <main class="cards" data-panel="html" hidden>
+    <section class="card wide">
+      <h2>Custom HTML screens</h2>
+      <p class="hint">A screen can be its own web page instead of a widget layout – anything HTML, CSS and JavaScript can
+        do: animation, custom graphics, touch (drag, draw, spin), its own data. Pages use the
+        <a href="/docs/SCREEN-API.md" target="_blank">screen API</a> to control the panel, own their touches and read the
+        hub's values. Edit any of them in the browser (Edit code); the examples ship switched off.</p>
+      <div class="inline">
+        <input id="html-new-name" placeholder="Name of a new HTML screen">
+        <button type="button" id="html-new" class="primary">Create and edit</button>
+        <span id="html-status" class="status"></span>
+      </div>
+    </section>
+    <div id="html-list" class="html-list wide"></div>
+  </main>
+
+  <!-- ============================================================ Rainmeter -->
+  <main class="cards" data-panel="rainmeter" hidden>
+    <section class="card wide">
+      <h2>Rainmeter skins</h2>
+      <p class="hint">Ready-made designs from <strong>Rainmeter</strong> (<code>.rmskin</code>, e.g. visualskins.com or
+        DeviantArt): their <em>look</em> – images, fonts, layout – filled with this hub's data. Their plugins and scripts
+        are never run. A <strong>theme</strong> can go on a screen whole, as its author arranged it. Skins belong to
+        their authors – check each one's license before sharing a screen that uses it.</p>
+      <div class="inline">
+        <label class="upload-btn">Import .rmskin / .zip…
+          <input type="file" id="skin-file" accept=".rmskin,.zip" hidden>
+        </label>
+        <span id="skin-status" class="status"></span>
+      </div>
+    </section>
+    <div class="skin-browser wide">
+      <aside class="card">
+        <h2>Imported <small id="skin-count"></small></h2>
+        <input id="skin-filter" type="search" placeholder="Filter…" class="full">
+        <ul id="skin-list" class="pick-list"></ul>
+      </aside>
+      <div id="skin-detail" class="skin-detail"></div>
+    </div>
+  </main>
+
+  <!-- ============================================================ Vista -->
+  <main class="cards" data-panel="vista" hidden>
+    <section class="card wide">
+      <h2>Windows Vista / 7 gadgets <small class="muted">– next, after Rainmeter</small></h2>
+      <p class="hint">Not built yet. The plan (<code>docs/DESIGN-platform.md</code> §12a): import a <code>.gadget</code>
+        file and reuse its look – backgrounds, gauges, bars, picture sets – driven by this hub's data. A gadget's own
+        code can't run here: in a survey of 42 real gadgets almost all of it was tied to Windows (ActiveX, WMI, its own
+        DLLs, VBScript). So the import will be semi-manual: you say which picture is the background and which value
+        drives the bar.</p>
+    </section>
+  </main>
+
+  <script src="../common.js"></script>
+  <script src="../widget-types.js"></script>
+  <script src="widgets.js"></script>
+</body>
+</html>

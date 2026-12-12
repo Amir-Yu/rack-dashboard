@@ -1,0 +1,191 @@
+/* World Clock - example custom-HTML screen. Wide (e.g. 1280x400) by
+   default; stacks for tall panels (see the @media at the end). */
+:root {
+  --cyan: #00e5ff;
+  --violet: #7c4dff;
+  --pink: #ff2fd0;
+  --ink: #eef2ff;
+  --soft: #9aa6d6;
+  /* One unit that works for a wide bar and a tall panel alike */
+  --u: min(1vh, 0.3vw);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "DejaVu Sans", "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(120deg, #050816 0%, #0b1330 45%, #140a26 100%);
+}
+
+/* Pi 2 note: its WebKit paints on the CPU, so anything that keeps moving
+   costs CPU every frame, in proportion to its size. Large areas here are
+   still (or change once a second); only small accents animate.
+   Measured on the panel: ~177% of a core with a drifting aurora + sweeping
+   hand + flowing digits, before this was changed. */
+
+/* ---------------------------------------------------------------- aurora */
+.aurora { position: fixed; inset: 0; overflow: hidden; }
+.blob {
+  position: absolute;
+  width: calc(var(--u) * 110);
+  height: calc(var(--u) * 110);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.b1 { background: radial-gradient(circle, rgba(0, 229, 255, 0.55), transparent 68%); left: -10%; top: -40%; }
+.b2 { background: radial-gradient(circle, rgba(255, 47, 208, 0.45), transparent 68%); left: 38%; top: 20%; }
+.b3 { background: radial-gradient(circle, rgba(124, 77, 255, 0.55), transparent 68%); right: -12%; top: -30%; }
+
+#stars { position: fixed; inset: 0; }
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.2;
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle { 50% { opacity: 0.9; } }
+
+/* ---------------------------------------------------------------- layout */
+.stage {
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: calc(var(--u) * 5);
+  padding: calc(var(--u) * 4) calc(var(--u) * 6);
+}
+
+/* ---------------------------------------------------------------- dial */
+.dial svg { display: block; height: calc(var(--u) * 88); width: calc(var(--u) * 88); overflow: visible; }
+#ticks line { stroke: rgba(238, 242, 255, 0.35); stroke-width: 1; stroke-linecap: round; }
+#ticks line.big { stroke: var(--ink); stroke-width: 2.4; }
+/* Hands and the seconds ring step once a second (set in script.js): a
+   continuously sweeping hand would repaint the whole dial every frame. */
+#hour, #minute, .sweep { transform-origin: 100px 100px; }
+
+/* ---------------------------------------------------------------- digital */
+.digital { min-width: 0; text-align: center; }
+.time {
+  font-weight: 700;
+  line-height: 0.95;
+  white-space: nowrap;
+  font-size: calc(var(--u) * 30);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+#hm {
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink), var(--cyan));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+/* The gradient moves on by a step each minute (with the pop) instead of
+   flowing all the time - large text is expensive to repaint per frame. */
+#hm.tick { animation: pop 0.7s cubic-bezier(0.3, 1.8, 0.5, 1); }
+@keyframes pop { 0% { transform: scale(0.85); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
+.sec {
+  font-size: 0.32em;
+  color: var(--pink);
+  margin-left: 0.25em;
+  vertical-align: 0.9em;
+  display: inline-block;
+}
+.sec.flip { animation: flip 0.45s ease-out; }
+@keyframes flip { from { transform: perspective(200px) rotateX(-90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.date {
+  margin-top: calc(var(--u) * 2);
+  font-size: calc(var(--u) * 5.2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+.dayline {
+  position: relative;
+  margin: calc(var(--u) * 3) auto 0;
+  width: 70%;
+  height: calc(var(--u) * 1.4);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.dayfill {
+  position: relative;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  overflow: hidden;
+}
+.shine {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: shine 3.2s ease-in-out infinite;
+}
+@keyframes shine { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.dayinfo { margin-top: calc(var(--u) * 1.5); font-size: calc(var(--u) * 3.6); color: var(--soft); }
+
+.pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 3);
+  padding: calc(var(--u) * 1) calc(var(--u) * 3);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: calc(var(--u) * 3.6);
+}
+.pulse[hidden] { display: none; }
+.heart { color: var(--pink); display: inline-block; animation: beat 1s ease-in-out infinite; }
+@keyframes beat { 15% { transform: scale(1.35); } 30% { transform: scale(1); } }
+#ecg { height: calc(var(--u) * 6); width: auto; }
+
+/* ---------------------------------------------------------------- cities */
+.cities { display: grid; grid-template-columns: repeat(2, calc(var(--u) * 58)); gap: calc(var(--u) * 3); }
+.city {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--u) * 4);
+  padding: calc(var(--u) * 3) calc(var(--u) * 4);
+  min-height: calc(var(--u) * 38);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  animation: rise 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.city:nth-child(2) { animation-delay: 0.1s; }
+.city:nth-child(3) { animation-delay: 0.2s; }
+.city:nth-child(4) { animation-delay: 0.3s; }
+@keyframes rise { from { transform: translateY(30%); opacity: 0; } }
+/* Sky by local hour - set from script.js */
+.city.night { background: linear-gradient(160deg, #0b1026, #1d2b64); }
+.city.dawn { background: linear-gradient(160deg, #ff9a8b, #6a5acd); }
+.city.day { background: linear-gradient(160deg, #1e90ff, #7fd3ff); }
+.city.dusk { background: linear-gradient(160deg, #ff7e5f, #5b247a); }
+.city .name { font-size: calc(var(--u) * 4.4); font-weight: 700; letter-spacing: 0.04em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35); }
+.city .t { font-size: calc(var(--u) * 10.5); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+.city .meta { font-size: calc(var(--u) * 3.3); opacity: 0.85; }
+.icon { position: absolute; right: calc(var(--u) * 3); top: calc(var(--u) * 3); width: calc(var(--u) * 11); height: calc(var(--u) * 11); }
+.sun { animation: spin 18s linear infinite; }
+.moon { animation: bob 4s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-12%) rotate(-8deg); } }
+
+/* ---------------------------------------------------------------- tall panels */
+@media (orientation: portrait) {
+  :root { --u: min(0.5vh, 1vw); }
+  .stage { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: space-evenly; justify-items: center; }
+  .cities { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

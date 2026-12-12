@@ -1,0 +1,9 @@
+{
+  "orientation": "landscape",
+  "title": "Blank",
+  "description": "An empty 12x4 grid to build from scratch.",
+  "layout": {
+    "grid": {"cols": 12, "rows": 4, "gap": 8},
+    "widgets": []
+  }
+}

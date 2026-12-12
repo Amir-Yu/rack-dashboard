@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Sample "Custom HTML" widget for the Widgets gallery: any HTML/CSS/JS
+     file in a screen's folder can be shown in a card like this. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; color: #e8eaed;
+               font-family: "DejaVu Sans", sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; gap: 14px; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; background: #80ed99; animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  .big { font-size: 22px; font-weight: 700; }
+  .small { font-size: 13px; color: #8b95a3; }
+</style>
+</head>
+<body>
+  <div class="dot"></div>
+  <div><div class="big">All systems OK</div><div class="small" id="t">your own HTML</div></div>
+  <script>
+    setInterval(() => { document.getElementById("t").textContent = "your own HTML · " + new Date().toLocaleTimeString(); }, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Clock</title>
+<!--
+  Example custom-HTML screen for Rack Dashboard: one web page that does what
+  the widget grid can't - animated colour, SVG graphics, its own layout and
+  its own data. Edit it in the admin page (Screens → Editor → Code).
+  Kept light for a Raspberry Pi 2: only transform/opacity animations (the
+  GPU does those), no blur filters, a few small elements.
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Moving colour lights behind everything -->
+  <div class="aurora" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  </div>
+  <div id="stars" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- Analog clock: SVG, sweeping second hand, seconds ring -->
+    <section class="dial">
+      <svg viewBox="0 0 200 200" id="clock">
+        <defs>
+          <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#00e5ff"/><stop offset=".5" stop-color="#7c4dff"/><stop offset="1" stop-color="#ff2fd0"/>
+          </linearGradient>
+          <radialGradient id="face" cx=".5" cy=".42" r=".6">
+            <stop offset="0" stop-color="#1b2550"/><stop offset="1" stop-color="#070b1a"/>
+          </radialGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#7c4dff" stop-opacity=".55"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="100" cy="100" r="99" fill="url(#glow)"/>
+        <circle cx="100" cy="100" r="88" fill="url(#face)"/>
+        <circle cx="100" cy="100" r="93" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/>
+        <circle id="secring" cx="100" cy="100" r="93" fill="none" stroke="url(#ring)" stroke-width="4"
+                stroke-linecap="round" transform="rotate(-90 100 100)"/>
+        <g id="ticks"></g>
+        <g id="hour"><line x1="100" y1="108" x2="100" y2="56" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+        <g id="minute"><line x1="100" y1="112" x2="100" y2="30" stroke="#cfd8ff" stroke-width="3.2" stroke-linecap="round"/></g>
+        <g id="second" class="sweep">
+          <line x1="100" y1="120" x2="100" y2="22" stroke="#ff2fd0" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="100" cy="22" r="3" fill="#ff2fd0"/>
+        </g>
+        <circle cx="100" cy="100" r="5" fill="#fff"/>
+        <circle cx="100" cy="100" r="2.2" fill="#ff2fd0"/>
+      </svg>
+    </section>
+
+    <!-- Big digital time with flowing gradient colours -->
+    <section class="digital">
+      <div class="time"><span id="hm">--:--</span><span class="sec" id="sec">00</span></div>
+      <div class="date" id="date">–</div>
+      <div class="dayline"><div class="dayfill" id="dayfill"><span class="shine"></span></div></div>
+      <div class="dayinfo"><span id="daypct">–</span> of the day · <span id="weekinfo">–</span></div>
+      <!-- Live data from the hub itself - a web page can read the API too -->
+      <div class="pulse" id="pulse" hidden>
+        <span class="heart">♥</span>
+        <canvas id="ecg" width="180" height="34"></canvas>
+        <span id="pulsetext">hub</span>
+      </div>
+    </section>
+
+    <!-- Cities: card colours follow each city's time of day -->
+    <section class="cities" id="cities"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

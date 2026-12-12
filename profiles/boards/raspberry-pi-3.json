@@ -1,0 +1,14 @@
+{
+  "id": "raspberry-pi-3",
+  "kind": "board",
+  "name": "Raspberry Pi 3 / Zero 2 W",
+  "description": "4× Cortex-A53 (1.0-1.4 GHz), 512 MB-1 GB RAM.",
+  "verified": null,
+  "unverified_note": "Not tested with this project yet - the budget cap is an estimate (about 1.5-2× a Pi 2).",
+  "match": { "model": "Raspberry Pi 3|Raspberry Pi Zero 2" },
+  "cpu": { "cores": 4, "arch": "armv7l/aarch64" },
+  "budget_cap_pct": 35,
+  "usb": { "total_current_ma": 1200 },
+  "video": { "h264_hw_decode": true },
+  "notes": []
+}

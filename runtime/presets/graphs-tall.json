@@ -1,0 +1,14 @@
+{
+  "orientation": "portrait",
+  "title": "Stacked graphs (tall)",
+  "description": "For tall panels: a clock on top, then one full-width graph per metric.",
+  "layout": {
+    "grid": {"cols": 4, "rows": 12, "gap": 8},
+    "widgets": [
+      {"type": "clock", "x": 0, "y": 0, "w": 4, "h": 2},
+      {"type": "graph", "x": 0, "y": 2, "w": 4, "h": 3, "metrics": ["local.cpu"], "range": "1h", "ranges": ["15m", "1h", "24h"]},
+      {"type": "graph", "x": 0, "y": 5, "w": 4, "h": 3, "metrics": ["local.temp"], "range": "1h", "ranges": ["15m", "1h", "24h"]},
+      {"type": "graph", "x": 0, "y": 8, "w": 4, "h": 4, "metrics": ["local.net_down", "local.net_up"], "range": "1h", "ranges": ["15m", "1h", "24h"]}
+    ]
+  }
+}

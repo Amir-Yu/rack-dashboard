@@ -1,0 +1,15 @@
+[Unit]
+Description=Rack Dashboard device agent (reports docker stats + health to hub)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/rack-dashboard-agent.env
+WorkingDirectory=/opt/rack-dashboard-agent
+ExecStart=/opt/rack-dashboard-agent/.venv/bin/python3 device_agent.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

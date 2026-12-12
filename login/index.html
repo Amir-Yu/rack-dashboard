@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in – Rack Dashboard</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-box">
+    <h1>Rack Dashboard</h1>
+
+    <form id="login-form" class="stack" hidden>
+      <h2>Log in</h2>
+      <input id="login-user" autocomplete="username" placeholder="Username" required>
+      <input id="login-pass" type="password" autocomplete="current-password" placeholder="Password" required>
+      <button class="primary" type="submit">Log in</button>
+    </form>
+
+    <form id="setup-form" class="stack" hidden>
+      <h2>Create the admin account</h2>
+      <p class="hint">First time here. Enter the <strong>6-digit setup code</strong> shown on the dashboard's
+        screen (also in the API log: <code>journalctl -u api-server</code>). It proves you have the device in
+        front of you.</p>
+      <input id="setup-code" inputmode="numeric" autocomplete="one-time-code" placeholder="Setup code" required>
+      <input id="setup-user" autocomplete="username" placeholder="Username" required pattern="[A-Za-z0-9._\-]{1,32}"
+             title="Letters, digits, . _ - (max 32)">
+      <input id="setup-pass" type="password" autocomplete="new-password" placeholder="Password (8+ characters)" minlength="8" required>
+      <input id="setup-pass2" type="password" autocomplete="new-password" placeholder="Password again" minlength="8" required>
+      <button class="primary" type="submit">Create account</button>
+    </form>
+
+    <p id="login-status" class="status"></p>
+  </main>
+
+  <script src="/admin/common.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Motion</title>
+<!--
+  Example custom-HTML screen: everything that moves here is CSS -
+  @keyframes, 3D transforms, perspective, masks, conic gradients, and
+  @property so custom properties (colours, the CPU value) animate.
+  script.js only feeds numbers into CSS variables and handles 2 buttons.
+  Uses the screen API (docs/SCREEN-API.md).
+-->
+<link rel="stylesheet" href="style.css">
+<script src="/runtime/screen-api.js"></script>
+</head>
+<body data-theme="synthwave">
+  <!-- The scene: pure CSS, no images. -->
+  <div class="scene" aria-hidden="true">
+    <div class="sky sky-a"></div>
+    <div class="sky sky-b"></div>
+    <div class="stars s1"></div>
+    <div class="stars s2"></div>
+    <div class="sun"></div>
+    <div class="mountains far"></div>
+    <div class="mountains near"></div>
+    <div class="floor"><div class="plane"><div class="grid"></div></div></div>
+    <div class="horizon"></div>
+    <div class="scan"></div>
+  </div>
+
+  <main class="hud">
+    <section class="cube-wrap">
+      <div class="cube">
+        <div class="face f1"><b id="c-cpu">--</b><span>CPU</span></div>
+        <div class="face f2"><b id="c-mem">--</b><span>Memory</span></div>
+        <div class="face f3"><b id="c-temp">--</b><span>Temperature</span></div>
+        <div class="face f4"><b id="c-time">--:--</b><span>Time</span></div>
+        <div class="face f5"></div>
+        <div class="face f6"></div>
+      </div>
+    </section>
+
+    <section class="title">
+      <h1 class="neon">NEON <span class="flick">MO</span>TION</h1>
+      <p class="sub">every movement here is CSS – keyframes, 3D, masks, @property</p>
+      <div class="eq" title="bar height follows CPU">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </section>
+
+    <section class="gauge">
+      <div class="ring">
+        <div class="orbit"></div>
+        <div class="ring-in"><b id="r-cpu">--</b><span>CPU</span></div>
+      </div>
+      <div class="controls">
+        <button id="pause" type="button">❚❚ Pause</button>
+        <button id="theme" type="button">◐ Theme</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="ticker"><div class="track" id="track"></div></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

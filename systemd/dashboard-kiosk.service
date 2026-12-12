@@ -1,0 +1,22 @@
+[Unit]
+Description=Rack Dashboard kiosk (Cog/WPE)
+After=api-server.service
+Requires=api-server.service
+
+[Service]
+Type=simple
+User=pi
+# --platform=drm renders straight to the display, bypassing X11 entirely.
+# Wait until the API actually answers (it takes ~10 s to start on a Pi 2).
+# Starting earlier gets Cog's "Connection refused" error page, and Cog
+# never retries - the panel stayed on it (seen on the real device). This
+# runs at boot and whenever the API restarts, since Requires= restarts us too.
+ExecStartPre=/bin/sh -c 'for i in $$(seq 1 60); do curl -sf -o /dev/null http://localhost:8000/api/health/live && exit 0; sleep 1; done; echo "API not answering after 60 s - starting anyway" >&2'
+# Console messages (incl. JS errors) go to the journal - the kiosk has no
+# devtools, so `journalctl -u dashboard-kiosk` is the only way to see them.
+ExecStart=/usr/bin/cog --platform=drm --enable-write-console-messages-to-stdout=true http://localhost:8000/player/
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

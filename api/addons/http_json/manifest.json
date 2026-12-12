@@ -1,0 +1,26 @@
+{
+  "id": "http_json",
+  "name": "URL fetch (JSON)",
+  "version": "1.0.0",
+  "api": 1,
+  "kind": "poll",
+  "category": "generic",
+  "description": "Fetches a JSON URL on a timer and picks values out of it - prices, rates, another device's status API, anything that answers with JSON.",
+  "external": "depends on the URL you enter - only that URL is contacted",
+  "requires": null,
+  "min_interval_s": 30,
+  "default_interval_s": 300,
+  "cost_hint": { "cpu_ms_per_run": 40 },
+  "help": "Paths use dots and [n] for lists: rates.USD, data[0].price. Leave the list empty to take every top-level number and text value (handy to see what a URL returns).",
+  "config_schema": [
+    { "key": "url", "label": "URL", "type": "url", "required": true },
+    { "key": "headers", "label": "Request headers (e.g. an API key)", "type": "keyvalue", "secret": true },
+    { "key": "fields", "label": "Values to take", "type": "list",
+      "item": [
+        { "key": "path", "label": "Path in the JSON, e.g. rates.USD", "type": "text", "required": true },
+        { "key": "name", "label": "Data point name", "type": "name", "required": true },
+        { "key": "unit", "label": "Unit", "type": "text" },
+        { "key": "label", "label": "Label", "type": "text" }
+      ] }
+  ]
+}

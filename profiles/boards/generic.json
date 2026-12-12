@@ -1,0 +1,13 @@
+{
+  "id": "generic",
+  "kind": "board",
+  "name": "Generic computer",
+  "description": "Fallback for any board without its own profile (an x86 mini PC, an unknown ARM board...). Assumes plenty of CPU.",
+  "verified": null,
+  "match": null,
+  "cpu": { "cores": null, "arch": null },
+  "budget_cap_pct": 100,
+  "usb": { "total_current_ma": null },
+  "video": { "h264_hw_decode": null },
+  "notes": []
+}

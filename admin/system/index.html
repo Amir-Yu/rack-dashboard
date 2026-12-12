@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System – Rack Dashboard</title>
+<link rel="stylesheet" href="../admin.css">
+</head>
+<body>
+  <header id="topbar"></header>
+
+  <nav class="subtabs" id="subtabs">
+    <a href="#screen" data-tab="screen">Screen</a>
+    <a href="#touch" data-tab="touch">Touch</a>
+    <a href="#device" data-tab="device">Device</a>
+    <a href="#account" data-tab="account">Account</a>
+  </nav>
+
+  <!-- Above the tabs on purpose: it needs action whatever tab is open. -->
+  <div id="boot-notice" class="notice page-notice" hidden>
+    <p id="boot-notice-text"></p>
+    <button type="button" id="boot-notice-reboot">Restart device now</button>
+  </div>
+
+  <!-- ============================================================ Screen -->
+  <main class="cards" id="tab-screen" data-panel="screen" hidden>
+    <section class="card">
+      <h2>Screen model</h2>
+      <p class="hint">Picked from what the screen reports. Choose one yourself only if that's wrong –
+        e.g. a screen that doesn't say what it is.</p>
+      <select id="hw-display" class="full"></select>
+      <p id="hw-display-info" class="muted small"></p>
+      <ul id="hw-display-notes" class="notes"></ul>
+      <p id="hw-display-status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Rotation and size</h2>
+      <p id="display-info" class="muted small"></p>
+      <form id="display-form" class="form-grid">
+        <label>Rotate
+          <select id="display-rotation">
+            <option value="" id="rotation-default">screen's default</option>
+            <option value="0">0°</option>
+            <option value="90">90° clockwise</option>
+            <option value="180">180°</option>
+            <option value="270">270° (90° counter-clockwise)</option>
+          </select>
+        </label>
+        <label>Panel size <span class="muted">(empty = what the screen reports)</span>
+          <span class="row">
+            <input id="display-width" type="number" min="100" max="8192" placeholder="auto"> ×
+            <input id="display-height" type="number" min="100" max="8192" placeholder="auto">
+          </span>
+        </label>
+        <div class="actions">
+          <span id="display-status" class="status"></span>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Brightness</h2>
+      <div class="form-grid">
+        <label>Level <span class="row">
+          <input id="display-brightness" type="range" min="0" max="100" step="5">
+          <span id="brightness-value" class="value"></span>
+        </span></label>
+        <label>Method
+          <select id="brightness-mode">
+            <option value="auto">auto (hardware if the screen supports it)</option>
+            <option value="hardware">hardware only (DDC/CI)</option>
+            <option value="software">software dimming only</option>
+          </select>
+        </label>
+      </div>
+      <p id="brightness-info" class="status"></p>
+    </section>
+  </main>
+
+  <!-- ============================================================ Touch -->
+  <main class="cards" id="tab-touch" data-panel="touch" hidden>
+    <section class="card">
+      <h2>Gestures anywhere on the screen</h2>
+      <p class="hint">Used when no widget gives the gesture its own meaning (widget properties → Touch).
+        When the screen is off, any touch just wakes it.</p>
+      <div id="t-gestures" class="pairs"></div>
+    </section>
+
+    <section class="card">
+      <h2>Timing and dimming</h2>
+      <div class="form-grid">
+        <label>Long press after
+          <span class="row"><input id="t-long" type="number" min="300" max="3000" step="50"> ms</span>
+        </label>
+        <label>“Dim” action dims to
+          <span class="row"><input id="t-dim" type="number" min="0" max="90" step="5"> % brightness</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card wide">
+      <h2>Hot zones</h2>
+      <p class="hint">Areas – usually corners – that always do their screen action, even over widgets, so a
+        screen full of widgets can still be controlled.</p>
+      <div class="table-scroll">
+        <table class="grid-table compact">
+          <thead><tr><th>Where</th><th>Width %</th><th>Height %</th><th>Tap</th><th>Long press</th><th></th></tr></thead>
+          <tbody id="t-zones"></tbody>
+        </table>
+      </div>
+      <button type="button" id="t-add-zone">+ Add zone</button>
+    </section>
+
+    <div class="savebar wide">
+      <span id="t-status" class="status"></span>
+      <button type="button" id="t-reset">Reset to defaults</button>
+      <button type="button" id="t-save" class="primary">Save touch settings</button>
+    </div>
+  </main>
+
+  <!-- ============================================================ Device -->
+  <main class="cards" id="tab-device" data-panel="device" hidden>
+    <section class="card">
+      <h2>Restart / shut down</h2>
+      <p class="hint">Shut down before unplugging: pulling the power while the SD card is being written can
+        damage it. A Raspberry Pi has no power button – after shutting down, it starts again only when you
+        unplug the power and plug it back in.</p>
+      <div class="inline">
+        <button type="button" id="btn-reboot">Restart device</button>
+        <button type="button" id="btn-shutdown" class="danger">Shut down</button>
+      </div>
+      <p id="power-status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Services</h2>
+      <p class="hint">Restart one part without restarting the whole device.</p>
+      <ul id="service-list" class="services"></ul>
+      <p id="system-status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Board model</h2>
+      <p class="hint">Sets how much CPU data sources may use. Picked from the board's model.</p>
+      <select id="hw-board" class="full"></select>
+      <p id="hw-board-info" class="muted small"></p>
+      <ul id="hw-board-notes" class="notes"></ul>
+      <p id="hw-board-status" class="status"></p>
+    </section>
+  </main>
+
+  <!-- ============================================================ Account -->
+  <main class="cards" id="tab-account" data-panel="account" hidden>
+    <section class="card">
+      <h2>Account</h2>
+      <p id="account-info" class="muted"></p>
+      <form id="password-form" class="stack">
+        <input id="pw-current" type="password" autocomplete="current-password" placeholder="Current password" required>
+        <input id="pw-new" type="password" autocomplete="new-password" placeholder="New password (8+ characters)" minlength="8" required>
+        <input id="pw-new2" type="password" autocomplete="new-password" placeholder="New password again" minlength="8" required>
+        <button type="submit" class="primary">Change password</button>
+        <span id="password-status" class="status"></span>
+      </form>
+      <p class="hint">Changing the password logs out every other browser using this account.</p>
+    </section>
+    <section class="card">
+      <h2>Forgot the password?</h2>
+      <p class="hint">On the device run
+        <code>cd ~/rack-dashboard/api &amp;&amp; .venv/bin/python manage.py reset-admin</code>,
+        restart the API (Device → Services), then create the account again with the setup code shown on the panel.</p>
+    </section>
+  </main>
+
+  <script src="../common.js"></script>
+  <script src="../widget-types.js"></script>
+  <script src="system.js"></script>
+</body>
+</html>

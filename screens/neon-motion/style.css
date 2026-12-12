@@ -1,0 +1,315 @@
+/* Neon Motion - a CSS-animation showcase. Everything that moves is CSS:
+   script.js only sets --cpu, a theme name and a few texts.
+   Kept Pi-friendly: almost every animation is transform or opacity (the
+   compositor moves layers, nothing is repainted per frame); no blur filters. */
+
+/* Registered custom properties can animate: the theme colours cross-fade
+   and the CPU ring sweeps smoothly when script.js changes --cpu. */
+@property --c1 { syntax: "<color>"; inherits: true; initial-value: #ff2fb4; }
+@property --c2 { syntax: "<color>"; inherits: true; initial-value: #22e6ff; }
+@property --c3 { syntax: "<color>"; inherits: true; initial-value: #ffd23f; }
+@property --sky1 { syntax: "<color>"; inherits: true; initial-value: #12002e; }
+@property --sky2 { syntax: "<color>"; inherits: true; initial-value: #5a0f63; }
+@property --cpu { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+body[data-theme="synthwave"] { --c1: #ff2fb4; --c2: #22e6ff; --c3: #ffd23f; --sky1: #12002e; --sky2: #5a0f63; }
+body[data-theme="ocean"]     { --c1: #2f7bff; --c2: #3dffd2; --c3: #c9f6ff; --sky1: #000d1f; --sky2: #06415e; }
+body[data-theme="matrix"]    { --c1: #00ff6a; --c2: #b6ff3d; --c3: #eaffd0; --sky1: #000a03; --sky2: #04321a; }
+body[data-theme="sunset"]    { --c1: #ff6a2f; --c2: #ffcf3d; --c3: #fff1a6; --sky1: #1b0526; --sky2: #8a1f2d; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background: #07021a;
+  color: #fff;
+  font-family: "Trebuchet MS", "DejaVu Sans", sans-serif;
+  touch-action: none;
+  user-select: none;
+  transition: --c1 1.6s, --c2 1.6s, --c3 1.6s, --sky1 1.6s, --sky2 1.6s, --cpu 1.2s ease;
+  --horizon: 62%;
+  --cell: min(8vh, 8vw);   /* grid square: same look on wide and tall panels */
+}
+
+/* Pause = one CSS property for every animation on the page. */
+body.paused *, body.paused *::before, body.paused *::after,
+body.offstage *, body.offstage *::before, body.offstage *::after { animation-play-state: paused !important; }
+
+/* ------------------------------------------------------------ the scene */
+.scene, .sky, .stars, .scan { position: absolute; inset: 0; }
+.scene { overflow: hidden; }
+
+.sky-a { background: linear-gradient(var(--sky1), var(--sky2) var(--horizon)); }
+.sky-b {   /* cross-fades with sky-a: the dusk "breathes" */
+  background: linear-gradient(var(--sky1) 10%, color-mix(in srgb, var(--c1) 45%, var(--sky2)) var(--horizon));
+  animation: fade 14s ease-in-out infinite alternate;
+}
+
+.stars { bottom: calc(100% - var(--horizon)); }
+.s1 {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 20px, #fff, transparent),
+    radial-gradient(1px 1px at 230px 110px, #fff, transparent);
+  background-size: 260px 140px;
+  animation: twinkle 3.2s ease-in-out infinite alternate;
+}
+.s2 {
+  background-image:
+    radial-gradient(1px 1px at 50px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 130px 120px, var(--c2), transparent),
+    radial-gradient(1px 1px at 210px 40px, #fff, transparent);
+  background-size: 310px 170px;
+  animation: twinkle 4.7s ease-in-out -2s infinite alternate;
+}
+
+.sun {
+  --size: 38vmin;
+  position: absolute;
+  left: calc(50% - var(--size) / 2);
+  top: calc(var(--horizon) - var(--size) * 0.78);
+  width: var(--size); height: var(--size);
+  border-radius: 50%;
+  background: linear-gradient(var(--c3) 15%, var(--c1) 85%);
+  /* top half solid + sliding stripes below = the retro sun */
+  -webkit-mask-image: linear-gradient(#000 48%, transparent 48%),
+                      repeating-linear-gradient(#000 0 6px, transparent 6px 11px);
+          mask-image: linear-gradient(#000 48%, transparent 48%),
+                      repeating-linear-gradient(#000 0 6px, transparent 6px 11px);
+  animation: bands 1.6s linear infinite;
+}
+
+.horizon {   /* glow around the sun, pulsing */
+  position: absolute;
+  left: 15%; right: 15%;
+  top: calc(var(--horizon) - 30vmin); height: 40vmin;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c1) 55%, transparent), transparent);
+  opacity: 0.6;
+  animation: pulse 5s ease-in-out infinite alternate;
+}
+
+.mountains {
+  position: absolute;
+  left: -8%; width: 116%;
+  bottom: calc(100% - var(--horizon) - 1px);
+}
+.mountains.far {
+  height: 24vmin;
+  background: linear-gradient(color-mix(in srgb, var(--c1) 55%, #12042a), #12042a 70%);
+  clip-path: polygon(0 100%, 0 62%, 6% 40%, 12% 58%, 19% 22%, 27% 55%, 33% 38%, 41% 70%, 58% 72%, 64% 30%,
+                     71% 52%, 78% 18%, 85% 50%, 91% 35%, 100% 60%, 100% 100%);
+  opacity: 0.75;
+  animation: drift 40s ease-in-out infinite alternate;
+}
+.mountains.near {
+  height: 15vmin;
+  background: linear-gradient(color-mix(in srgb, var(--c2) 40%, #07021a), #07021a 75%);
+  clip-path: polygon(0 100%, 0 45%, 8% 70%, 15% 30%, 24% 75%, 34% 85%, 66% 85%, 74% 50%, 82% 70%, 90% 25%,
+                     100% 55%, 100% 100%);
+  animation: drift 22s ease-in-out -6s infinite alternate-reverse;
+}
+
+/* The grid floor: a flat plane tilted in 3D, its grid sliding towards you. */
+.floor {
+  position: absolute;
+  top: var(--horizon); bottom: 0; left: 0; right: 0;
+  overflow: hidden;
+  perspective: 38vh;
+  perspective-origin: 50% 0;
+  background: linear-gradient(#0c0326, #050112);
+}
+.plane {
+  position: absolute;
+  top: 0; height: 100%;
+  left: -150%; right: -150%;
+  transform-origin: 50% 0;
+  transform: rotateX(70deg);
+}
+.grid {
+  position: absolute;
+  top: calc(-1 * var(--cell)); bottom: 0; left: 0; right: 0;
+  background:
+    repeating-linear-gradient(90deg, var(--c1) 0 2px, transparent 2px var(--cell)),
+    repeating-linear-gradient(0deg, var(--c1) 0 2px, transparent 2px var(--cell));
+  animation: run 0.9s linear infinite;
+}
+.floor::after {   /* fade the far grid into the horizon haze */
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(color-mix(in srgb, var(--c1) 35%, var(--sky2)), transparent 45%);
+}
+
+.scan {   /* CRT feel: static lines + one slow bright band rolling down */
+  background: repeating-linear-gradient(rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+.scan::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 18%;
+  background: linear-gradient(transparent, rgba(255, 255, 255, 0.06), transparent);
+  animation: roll 7s linear infinite;
+}
+
+/* ------------------------------------------------------------ the HUD */
+.hud {
+  position: absolute;
+  inset: 0 0 8vmin 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3vw;
+  padding: 0 4vw;
+}
+
+/* A real 3D cube; the keyframes turn it a quarter at a time. */
+.cube-wrap { perspective: 900px; }
+.cube {
+  --s: 28vmin;
+  position: relative;
+  width: var(--s); height: var(--s);
+  transform-style: preserve-3d;
+  animation: cube 16s cubic-bezier(.7, 0, .3, 1) infinite;
+}
+.face {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--sky1) 80%, transparent);
+  border: 2px solid var(--c2);
+  box-shadow: inset 0 0 3vmin color-mix(in srgb, var(--c2) 45%, transparent);
+  backface-visibility: hidden;
+}
+.face b { font-size: calc(var(--s) * 0.26); color: var(--c3); text-shadow: 0 0 10px var(--c1); }
+.face span { font-size: calc(var(--s) * 0.1); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.8; }
+.f1 { transform: rotateY(0deg) translateZ(calc(var(--s) / 2)); }
+.f2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.f3 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.f4 { transform: rotateY(270deg) translateZ(calc(var(--s) / 2)); }
+.f5 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.f6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+
+.title { text-align: center; animation: float 6s ease-in-out infinite alternate; }
+.neon {
+  margin: 0;
+  font-size: clamp(28px, 13vmin, 120px);
+  letter-spacing: 0.08em;
+  font-style: italic;
+  color: #fff;
+  text-shadow: 0 0 4px #fff, 0 0 12px var(--c1), 0 0 28px var(--c1), 0 0 48px var(--c1);
+}
+.flick { animation: flicker 6s linear infinite; }
+.sub { margin: 0.4em 0 1em; color: var(--c2); font-size: clamp(11px, 3.4vmin, 22px); text-shadow: 0 1px 2px #000, 0 0 8px #000; }
+
+/* Equaliser: each bar bounces on its own rhythm; the whole block grows with CPU. */
+.eq {
+  display: flex; justify-content: center; align-items: flex-end; gap: 0.6vw;
+  height: 14vmin;
+  transform-origin: 50% 100%;
+  transform: scaleY(calc(0.25 + var(--cpu) / 130));
+}
+.eq i {
+  width: 1.3vw; max-width: 22px; height: 100%;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(to top, var(--c2), var(--c1));
+  transform-origin: 50% 100%;
+  animation: eq 0.8s ease-in-out infinite alternate;
+}
+.eq i:nth-child(3n)   { animation-duration: 0.55s; }
+.eq i:nth-child(3n+1) { animation-duration: 0.95s; animation-delay: -0.3s; }
+.eq i:nth-child(4n)   { animation-duration: 0.7s;  animation-delay: -0.5s; }
+.eq i:nth-child(5n)   { animation-duration: 1.2s;  animation-delay: -0.2s; }
+.eq i:nth-child(7n)   { animation-duration: 0.45s; }
+
+/* CPU ring: a conic gradient driven by the animatable --cpu. */
+.gauge { display: flex; flex-direction: column; align-items: center; gap: 3vmin; }
+.ring {
+  position: relative;
+  width: 27vmin; height: 27vmin;
+  border-radius: 50%;
+  background: conic-gradient(var(--c2) calc(var(--cpu) * 1%), rgba(255, 255, 255, 0.08) 0);
+}
+.ring[data-hot] { animation: alarm 0.8s ease-in-out infinite alternate; }
+.orbit {
+  position: absolute; inset: -7%;
+  border: 2px dashed color-mix(in srgb, var(--c1) 70%, transparent);
+  border-radius: 50%;
+  animation: spin 14s linear infinite;
+}
+.orbit::after {
+  content: "";
+  position: absolute; left: calc(50% - 5px); top: -6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--c3);
+  box-shadow: 0 0 8px var(--c3), 0 0 16px var(--c1);
+}
+.ring-in {
+  position: absolute; inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(var(--sky1), #05010f);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring-in b { font-size: 6.5vmin; color: var(--c3); }
+.ring-in span { font-size: 2.6vmin; letter-spacing: 0.2em; opacity: 0.75; }
+
+.controls { display: flex; gap: 1.5vmin; }
+.controls button {
+  font: inherit; font-size: clamp(12px, 3.2vmin, 20px);
+  padding: 0.5em 0.9em;
+  color: var(--c2);
+  background: rgba(5, 1, 18, 0.6);
+  border: 1px solid var(--c2);
+  border-radius: 999px;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--c2) 50%, transparent);
+}
+.controls button:active { transform: scale(0.94); }
+
+/* Ticker: the text is in twice, sliding exactly half its width = seamless loop. */
+.ticker {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 8vmin;
+  display: flex; align-items: center;
+  overflow: hidden;
+  background: rgba(5, 1, 18, 0.75);
+  border-top: 1px solid var(--c1);
+  box-shadow: 0 -2px 12px color-mix(in srgb, var(--c1) 45%, transparent);
+  font-size: clamp(12px, 3.6vmin, 22px);
+}
+.track { display: inline-flex; white-space: nowrap; animation: marquee 45s linear infinite; }
+.track span { padding: 0 2.5em; }
+.track b { color: var(--c2); font-weight: normal; }
+
+/* ------------------------------------------------------------ keyframes */
+@keyframes fade    { from { opacity: 0; } to { opacity: 1; } }
+@keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes pulse   { from { opacity: 0.35; transform: scale(0.92); } to { opacity: 0.75; transform: scale(1.06); } }
+@keyframes bands   { from { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; }
+                     to   { -webkit-mask-position: 0 0, 0 11px; mask-position: 0 0, 0 11px; } }
+@keyframes drift   { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+@keyframes run     { from { transform: translateY(0); } to { transform: translateY(var(--cell)); } }
+@keyframes roll    { from { transform: translateY(-100%); } to { transform: translateY(600%); } }
+@keyframes float   { from { transform: translateY(-1.2vmin); } to { transform: translateY(1.2vmin); } }
+@keyframes eq      { from { transform: scaleY(0.12); } to { transform: scaleY(1); } }
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes alarm   { from { transform: scale(1); } to { transform: scale(1.06); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes flicker {
+  0%, 46%, 49%, 53%, 100% { opacity: 1; }
+  47%, 51% { opacity: 0.15; }
+  48%, 52% { opacity: 0.6; }
+}
+@keyframes cube {
+  0%, 20%   { transform: rotateX(-14deg) rotateY(0deg); }
+  25%, 45%  { transform: rotateX(-14deg) rotateY(-90deg); }
+  50%, 70%  { transform: rotateX(-14deg) rotateY(-180deg); }
+  75%, 95%  { transform: rotateX(-14deg) rotateY(-270deg); }
+  100%      { transform: rotateX(-14deg) rotateY(-360deg); }
+}
+
+/* ------------------------------------------------------------ tall panels */
+@media (orientation: portrait) {
+  body { --horizon: 58%; }
+  .hud { grid-template-columns: 1fr; grid-template-rows: auto auto auto; align-content: space-evenly; justify-items: center; padding: 4vh 6vw; }
+  .cube { --s: 40vmin; }
+  .ring { width: 42vmin; height: 42vmin; }
+  .eq { gap: 1.2vw; }
+  .eq i { width: 3vw; }
+}

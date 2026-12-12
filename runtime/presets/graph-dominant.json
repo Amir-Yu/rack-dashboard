@@ -1,0 +1,15 @@
+{
+  "orientation": "landscape",
+  "title": "Graph-dominant",
+  "description": "One large graph with a narrow strip of current values.",
+  "layout": {
+    "grid": {"cols": 12, "rows": 4, "gap": 8},
+    "widgets": [
+      {"type": "graph", "x": 0, "y": 0, "w": 10, "h": 4, "metrics": ["local.cpu", "local.temp"], "range": "1h", "ranges": ["15m", "1h", "24h", "7d"]},
+      {"type": "number", "x": 10, "y": 0, "w": 2, "h": 1, "metric": "local.cpu", "label": "CPU", "warn": 70, "crit": 90},
+      {"type": "number", "x": 10, "y": 1, "w": 2, "h": 1, "metric": "local.temp", "label": "Temp", "warn": 60, "crit": 75},
+      {"type": "number", "x": 10, "y": 2, "w": 2, "h": 1, "metric": "local.net_down", "label": "Net ↓"},
+      {"type": "number", "x": 10, "y": 3, "w": 2, "h": 1, "metric": "local.net_up", "label": "Net ↑"}
+    ]
+  }
+}

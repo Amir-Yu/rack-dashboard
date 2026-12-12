@@ -1,0 +1,17 @@
+{
+  "id": "raspberry-pi-2",
+  "kind": "board",
+  "name": "Raspberry Pi 2 Model B",
+  "description": "4× Cortex-A7 at 900 MHz, 1 GB RAM, 32-bit only (ARMv7), no Wi-Fi. The project's reference hub.",
+  "verified": "2026-09-27..30 (Raspberry Pi OS 13 Trixie)",
+  "match": { "model": "Raspberry Pi 2" },
+  "cpu": { "cores": 4, "arch": "armv7l" },
+  "budget_cap_pct": 20,
+  "budget_note": "Measured: the kiosk (WPE) uses ~22% of one core and the API ~4-8%; 20% of a core for data sources leaves room for drawing.",
+  "usb": { "total_current_ma": 600, "note": "All four ports share ~0.6 A by default - not enough for a bar screen's backlight." },
+  "video": { "h264_hw_decode": true, "note": "Hardware H.264 decoder (/dev/video10); prefer MP4 over GIF for animations." },
+  "notes": [
+    "Use a solid 5 V / 2.5 A (or more) supply; under-voltage made the first install slow and unstable.",
+    "Power the screen separately - the Pi 2's USB ports can't supply a bar screen."
+  ]
+}

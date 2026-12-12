@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Root helper - the ONLY way the dashboard changes the boot command line
+# (docs/DESIGN-platform.md §11a). Installed to /usr/local/sbin by
+# scripts/install.sh; the API may run exactly this via sudo.
+#
+#   rackdash-bootcfg show
+#   rackdash-bootcfg set-video HDMI-A-1:1280x400@60D
+#   rackdash-bootcfg clear-video
+#
+# A backup of the previous file is kept next to it (.rackdash-backup).
+# Changes take effect at the next boot.
+set -euo pipefail
+
+CMDLINE=/boot/firmware/cmdline.txt
+[ -f "$CMDLINE" ] || CMDLINE=/boot/cmdline.txt
+# For tests only: point at a copy. Ignored when running as root, so the
+# sudo rule can never be used to rewrite some other file.
+if [ "$EUID" -ne 0 ] && [ -n "${RACKDASH_CMDLINE:-}" ]; then
+  CMDLINE="$RACKDASH_CMDLINE"
+fi
+
+current_line() {
+  # cmdline.txt must be a single line; drop any existing video=HDMI-... mode.
+  head -n 1 "$CMDLINE" | sed -E 's/(^| )video=HDMI-A-[12]:[^ ]*//g; s/ +$//'
+}
+
+write_line() {
+  cp "$CMDLINE" "$CMDLINE.rackdash-backup"
+  # Keep the file's trailing newline (or lack of one) as it was.
+  if [ -n "$(tail -c 1 "$CMDLINE")" ]; then
+    printf '%s' "$1" > "$CMDLINE.rackdash-tmp"
+  else
+    printf '%s\n' "$1" > "$CMDLINE.rackdash-tmp"
+  fi
+  mv "$CMDLINE.rackdash-tmp" "$CMDLINE"
+  sync
+}
+
+case "${1:-}" in
+  show)
+    cat "$CMDLINE"
+    ;;
+  set-video)
+    mode="${2:-}"
+    if ! [[ "$mode" =~ ^HDMI-A-[12]:[0-9]{3,4}x[0-9]{3,4}(@[0-9]{2,3})?D?$ ]]; then
+      echo "refused: '$mode' is not a video mode like HDMI-A-1:1280x400@60D" >&2
+      exit 2
+    fi
+    write_line "$(current_line) video=$mode"
+    echo "set video=$mode in $CMDLINE (backup: $CMDLINE.rackdash-backup) - applies after a restart"
+    ;;
+  clear-video)
+    write_line "$(current_line)"
+    echo "removed video=HDMI-... from $CMDLINE (backup: $CMDLINE.rackdash-backup) - applies after a restart"
+    ;;
+  *)
+    echo "usage: $0 show | set-video HDMI-A-n:WxH[@Hz][D] | clear-video" >&2
+    exit 2
+    ;;
+esac

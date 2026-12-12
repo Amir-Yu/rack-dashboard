@@ -1,0 +1,14 @@
+{
+  "id": "raspberry-pi-5",
+  "kind": "board",
+  "name": "Raspberry Pi 5 / 500 / CM5",
+  "description": "4× Cortex-A76 at 2.4 GHz, 2-16 GB RAM.",
+  "verified": null,
+  "unverified_note": "Not tested with this project yet. Note: the Pi 5 has no hardware H.264 decoder (only HEVC), so H.264 video is decoded in software - it has the CPU for it.",
+  "match": { "model": "Raspberry Pi 5|Raspberry Pi 500|Compute Module 5" },
+  "cpu": { "cores": 4, "arch": "aarch64" },
+  "budget_cap_pct": 100,
+  "usb": { "total_current_ma": 1600 },
+  "video": { "h264_hw_decode": false },
+  "notes": []
+}
