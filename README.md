@@ -177,8 +177,10 @@ Widgets → Custom HTML. Examples: *World Clock* (`screens/clock-worldtime`),
 `screens/earth`, land outlines from Natural Earth, public domain), *Neon
 Motion* (`screens/neon-motion`: everything that moves is CSS - keyframes,
 a 3D cube, a perspective grid, masks, `@property`; CPU drives the ring
-and equaliser, Pause/Theme buttons) and *API Example*
-(`screens/api-example`); all but World Clock ship switched off.
+and equaliser, Pause/Theme buttons), *API Example*
+(`screens/api-example`) and *Uptime Kuma* (`screens/uptime-kuma`: one card per
+monitor, problems first; needs the Uptime Kuma data source); all but World
+Clock ship switched off.
 
 ## Imported skins (Rainmeter)
 
