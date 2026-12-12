@@ -23,7 +23,13 @@ data source that says it will.
 
 ## Contents
 
-[Features](#features) · [Screenshots](#screenshots) · [Hardware](#hardware) · [Quick start](#quick-start) · [Admin login](#admin-login) · [Using it](#admin-sections) · [Security](#security) · [Project layout](#project-layout) · [Known issues](#known-issues--status) · [Support](#support-the-project) · [License](#license)
+[Why a Pi](#why-a-standalone-pi) · [Features](#features) · [Screenshots](#screenshots) · [Hardware](#hardware) · [Quick start](#quick-start) · [Admin login](#admin-login) · [Using it](#admin-sections) · [Security](#security) · [Project layout](#project-layout) · [Known issues](#known-issues--status) · [Support](#support-the-project) · [License](#license)
+
+## Why a standalone Pi?
+
+- **A real watchdog.** It runs entirely on the Pi: no cloud, no account, no server to host it, and it works offline. Graphs and 7 days of history live on the device, so when your NAS or Docker host goes down the dashboard stays up and shows it as offline. It also watches itself (temperature, memory, under-voltage, display, kiosk state at `/api/health`), restarts its services on failure, and shuts down cleanly from the admin UI to protect the SD card.
+- **Use the Pi's GPIO.** Temperature-driven PWM fan control and a generic GPIO read/write API for sensors, relays and LEDs, in the same process so nothing fights over the pins (GPIO 18 is reserved for the fan). *Supported, but not yet tested on real hardware: the fan is off by default.*
+- **Runs on old, low-power Pis.** Sized for a 2014 Pi 2 with 1 GB RAM and a 32-bit OS: about 240 MB RAM and ~4% CPU for the whole system, a lightweight WebKit (Cog/WPE) drawing straight to the display with no desktop, prebuilt piwheels packages (nothing compiled), graphs averaged to one point per pixel and one small SD write per minute. Profiles for Pi 1, Zero, 3, 4 and 5 are included (estimates, untested).
 
 ## Features
 
